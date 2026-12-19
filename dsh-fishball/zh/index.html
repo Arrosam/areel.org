@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH-Fishball — DeepSeek Harness 的个人助手</title>
+<meta name="description" content="Fishball 替你照看其他 DeepSeek Harness 会话：把目标拆成可执行的工作，拥有独立的插件空间，并在一块任务板上看清所有进行中的事。本地运行，数据私有，开源。">
+<meta name="theme-color" content="#101010">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:title" content="DSH-Fishball — DeepSeek Harness 的个人助手">
+<meta property="og:description" content="DeepSeek Harness 的个人助手：拆分任务、独立插件空间、一块任务板看清全部进度。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://areel.org/dsh-fishball/zh/">
+<link rel="canonical" href="https://areel.org/dsh-fishball/zh/">
+<link rel="alternate" hreflang="en" href="https://areel.org/dsh-fishball/en/">
+<link rel="alternate" hreflang="zh" href="https://areel.org/dsh-fishball/zh/">
+<link rel="alternate" hreflang="x-default" href="https://areel.org/dsh-fishball/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+<!-- Marks the page as scripted before first paint, so the pinned tour never flashes its no-script layout. -->
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../assets/fishball.css">
+<script src="../assets/fishball.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- FishMark from Arrosam/fishball, on the launcher's ink tile; colours come from CSS custom properties so each use can recolour it. -->
+  <symbol id="fish" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="5" fill="var(--mark-tile, #101010)"/>
+    <path d="M7.4 16.6V9.9l3.9-4.3h7.1v7.1l-4.3 3.9zM7.4 16.6 2.6 21.4h4.8z" fill="var(--mark-fish, #F2F2EE)"/>
+    <path d="M14.6 7.4h2v2h-2z" fill="var(--mark-eye, #EC0A6E)"/>
+  </symbol>
+  <symbol id="ext" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="folder" viewBox="0 0 16 16"><path d="M1.75 3.5A1.25 1.25 0 0 1 3 2.25h3.1l1.6 1.6H13A1.25 1.25 0 0 1 14.25 5.1v7.4A1.25 1.25 0 0 1 13 13.75H3A1.25 1.25 0 0 1 1.75 12.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  <symbol id="check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 22 12"><path d="M1 6h18M14 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="layers" viewBox="0 0 16 16"><path d="m8 2 6 3-6 3-6-3zM2 8.5l6 3 6-3M2 11.5l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#tour"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg>DSH-Fishball</a>
+    <nav class="top-nav">
+      <a class="opt" href="#tour">演示</a>
+      <a href="#install">安装</a>
+      <a class="opt" href="../../zh/">areel.org</a>
+      <a class="opt" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="lang">
+      <a href="../en/" hreflang="en" lang="en">EN</a>
+      <a href="../zh/" hreflang="zh" lang="zh-CN" aria-current="page">中文</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- The tour: a pinned stage whose chapters advance with the scroll (see assets/fishball.js). -->
+  <section id="tour" class="tour" data-tour aria-label="分章节演示 Fishball 的工作方式">
+    <div class="stage">
+      <div class="wrap stage-grid">
+        <div class="deck">
+          <div class="copies">
+          <article class="copy" data-chapter="0">
+            <p class="kicker">Fishball for DeepSeek Harness</p>
+            <h1>一个会话盯全局，<br><em>其余会话干活。</em></h1>
+            <p class="lede">Fishball 是替你照看其他 DSH 会话的个人助手。它运行在你自己的电脑上，数据不出本机，只把真正需要你的事交给你。</p>
+            <div class="cmd"><span class="prompt">$</span><code id="cmd-tour">dsh plugin --profile web add dsh-fishball-bundle</code><button class="copy-btn" type="button" data-copy="cmd-tour"><span class="copy-idle">复制</span><span class="copy-done" aria-hidden="true">已复制</span><span class="visually-hidden" aria-live="polite" data-copy-status></span></button></div>
+            <div class="actions">
+              <a class="btn btn-solid" href="#install">安装</a>
+              <a class="btn btn-ghost" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            </div>
+            <p class="scroll-hint"><svg aria-hidden="true"><use href="#down"/></svg>向下滚动，看它如何工作</p>
+          </article>
+          <article class="copy" data-chapter="1">
+            <p class="kicker"><span class="no">01</span>拆分任务</p>
+            <h2>大目标，拆成<em>会话能干的活</em></h2>
+            <p class="lede">Fishball 把一个目标规划成项目里的任务。任务可以套用流程：按顺序排列的阶段，每个阶段由并行的步骤组成。每个步骤都交给一个独立的 DSH 会话。</p>
+            <ul class="points"><li>同一阶段的步骤并行运行，全部完成后才进入下一阶段。</li><li>完成的步骤，其会话会被停止并交还。</li><li>复核步骤会等你点「批准」或「退回」。</li></ul>
+          </article>
+          <article class="copy" data-chapter="2">
+            <p class="kicker"><span class="no">02</span>独立插件空间</p>
+            <h2>Fishball 有<em>自己的插件</em></h2>
+            <p class="lede">Fishball 运行在一个私有的子 DSH 里，拥有自己的 profile。可以在插件页的 Fishball 标签里只为 Fishball 安装插件，也可以在你已在用的插件页面上点 <b>安装到 Fishball</b> 送它一份。你自己 DSH 的插件保持原样。</p>
+            <ul class="points"><li>自带任务板、心跳与顾问。</li><li>Fishball 标签里还有一份推荐插件列表。</li><li>安装都由主 DSH 执行，Fishball 重启后生效。</li></ul>
+          </article>
+          <article class="copy" data-chapter="3">
+            <p class="kicker"><span class="no">03</span>任务板</p>
+            <h2>所有进行中的事，<em>一块板看清</em></h2>
+            <p class="lede">任务板把 Fishball 的工作任务和观察任务按项目归档，并关联正在处理它们的会话。四个数字告诉你进行中、受阻、待复核和观察中各有多少；「需要你处理」把等你的事放在最上面。</p>
+            <ul class="points"><li>你负责批准、退回、放弃或重新打开，其余由 Fishball 维护。</li><li>会话运行时任务保持「进行中」；会话在等你时任务显示「受阻」。</li><li>观察任务在所观察的事情发生时唤醒 Fishball。</li></ul>
+          </article>
+          </div>
+          <nav class="rail" data-rail aria-label="演示章节">
+            <button type="button" data-chapter="0" aria-label="00 总览"><span class="rail-no">00</span><span class="label">总览</span><span class="bar"><i></i></span></button>
+            <button type="button" data-chapter="1" aria-label="01 拆分任务"><span class="rail-no">01</span><span class="label">拆分任务</span><span class="bar"><i></i></span></button>
+            <button type="button" data-chapter="2" aria-label="02 独立插件"><span class="rail-no">02</span><span class="label">独立插件</span><span class="bar"><i></i></span></button>
+            <button type="button" data-chapter="3" aria-label="03 任务板"><span class="rail-no">03</span><span class="label">任务板</span><span class="bar"><i></i></span></button>
+          </nav>
+        </div>
+
+        <div class="window-fit">
+          <!-- A mock of Fishball inside DSH. Decorative: the copy beside it says the same in words. -->
+          <div class="window" aria-hidden="true">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg>Fishball</span>
+              <span class="pill-run">运行中</span>
+              <span class="win-labels"><span class="win-label" data-chapter="0">Fishball</span><span class="win-label" data-chapter="1">任务板 · shop-api 发布</span><span class="win-label" data-chapter="2">插件 · Fishball</span><span class="win-label" data-chapter="3">任务板</span></span>
+            </div>
+            <div class="win-body">
+
+              <!-- 0 · Fishball's chat -->
+              <section class="screen screen-chat" data-chapter="0">
+                <div class="side">
+                  <div class="side-item on"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg>Fishball</div>
+                  <div class="side-item"><svg class="folder" aria-hidden="true"><use href="#layers"/></svg>插件</div>
+                  <div class="w-h">会话</div>
+                  <div class="side-session" data-at="0.3"><span class="dot"></span><span class="t">运行订单测试</span><svg class="mark" aria-hidden="true"><use href="#fish"/></svg></div>
+                  <div class="side-session" data-at="0.36"><span class="dot"></span><span class="t">用 zod 校验订单</span><svg class="mark" aria-hidden="true"><use href="#fish"/></svg></div>
+                  <div class="side-session" data-at="0.42"><span class="dot"></span><span class="t">补充取消订单测试</span><svg class="mark" aria-hidden="true"><use href="#fish"/></svg></div>
+                  <div class="side-session"><span class="dot" style="background:#c4c4cc"></span><span class="t">未命名</span></div>
+                </div>
+                <div class="chat">
+                  <div class="msg-user" data-at="0">这周把 shop-api 发布出去。只有需要我的时候再找我。</div>
+                  <div class="msg-bot" data-at="0"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><p>收到。我先在任务板上做好规划，再把每一部分交给独立的会话。</p></div>
+                  <div class="msg-bot" data-at="0.2"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><div><p>现在有三个会话在处理：</p>
+                    <div class="mini-tasks"><div class="mini-task" data-at="0.3"><span class="t">运行订单测试</span><span class="chip run">会话运行中</span></div><div class="mini-task" data-at="0.36"><span class="t">用 zod 校验订单</span><span class="chip run">会话运行中</span></div><div class="mini-task" data-at="0.42"><span class="t">补充取消订单测试</span><span class="chip run">会话运行中</span></div></div></div>
+                  </div>
+                  <div class="deck-card" data-at="0.6">
+                    <div class="deck-top"><span class="deck-tag">问题</span>等你处理 · 1</div>
+                    <p class="w-muted">「运行订单测试」在问</p>
+                    <h4>有两个测试在 CI 上不稳定。这次发布先跳过？</h4>
+                    <p class="w-muted">本地都能通过，在 CI 机器上超时。</p>
+                    <div class="opts"><span class="w-btn primary">先跳过</span><span class="w-btn">先修好</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 1 · Splitting a goal into stages of parallel steps -->
+              <section class="screen screen-split" data-chapter="1">
+                <div class="goal" data-at="0.04"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><span class="w-muted">目标</span><b>这周把 shop-api 发布出去</b></div>
+                <div class="proj-head" data-at="0.12"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg><span class="w-muted">shop-api 发布</span><span aria-hidden="true">/</span>发布 shop-api v2.1<span class="chip plain">流程 · 3 个阶段</span></div>
+                <div class="flow">
+                  <div class="stage-col">
+                    <div class="w-h" data-at="0.16"><span>第 1 阶段</span><span>3 个并行</span></div>
+                    <div class="step" data-at="0.2"><span class="t">运行订单测试</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.32">无会话</span><span class="chip run" data-at="0.32" data-until="0.62">会话运行中</span><span class="chip done" data-at="0.62">已完成</span></span></div>
+                    <div class="step" data-at="0.25"><span class="t">用 zod 校验订单</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.32">无会话</span><span class="chip run" data-at="0.32" data-until="0.62">会话运行中</span><span class="chip done" data-at="0.62">已完成</span></span></div>
+                    <div class="step" data-at="0.3"><span class="t">补充取消订单测试</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.32">无会话</span><span class="chip run" data-at="0.32" data-until="0.62">会话运行中</span><span class="chip done" data-at="0.62">已完成</span></span></div>
+                  </div>
+                  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+                  <div class="stage-col">
+                    <div class="w-h" data-at="0.36">第 2 阶段</div>
+                    <div class="step" data-at="0.4"><span class="t">撰写发布说明</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.62">等待上一阶段</span><span class="chip run" data-at="0.62" data-until="0.82">会话运行中</span><span class="chip done" data-at="0.82">已完成</span></span></div>
+                  </div>
+                  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+                  <div class="stage-col">
+                    <div class="w-h" data-at="0.44">第 3 阶段 · 复核</div>
+                    <div class="step review" data-at="0.48"><span class="t">给 shop-api 打发布标签</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.82">等待上一阶段</span><span class="chip review" data-at="0.82">待复核</span></span></div>
+                  </div>
+                </div>
+                <div class="split-foot"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><span class="swap"><span data-at="0" data-until="0.32">正在把发布规划成三个阶段…</span><span data-at="0.32" data-until="0.62">三个会话正在并行工作。</span><span data-at="0.62" data-until="0.82">第 1 阶段完成，会话已交还；开始撰写发布说明。</span><span data-at="0.82">其余都已完成，最后一个阶段等你复核。</span></span></div>
+              </section>
+
+              <!-- 2 · Fishball's own plugin space, next to (not inside) yours -->
+              <section class="screen screen-plugins" data-chapter="2">
+                <div class="spaces">
+                  <div class="space">
+                    <div class="space-head"><span class="ws"><svg aria-hidden="true"><use href="#layers"/></svg></span><div><b>你的 DSH</b><small>profile · web</small></div></div>
+                    <div class="plug extra"><span class="n">dsh-smart-prompt</span><span class="toggle on"></span></div>
+                    <div class="plug"><span class="n">dsh-model-quick-selector</span><span class="toggle on"></span></div>
+                    <div class="plug"><span class="n">dsh-idle-compact</span><span class="toggle on"></span></div>
+                    <div class="page-action"><span class="w-muted">dsh-idle-compact · 在它的插件页上</span><span class="swap"><span class="w-btn" data-at="0" data-until="0.18">安装到 Fishball</span><span class="w-btn pressed" data-at="0.18" data-until="0.32">安装到 Fishball</span><span class="w-btn" data-at="0.32">从 Fishball 卸载</span></span></div>
+                    <div class="unchanged" data-at="0.85"><svg class="tick" aria-hidden="true"><use href="#check"/></svg>你自己 DSH 的插件：未改变</div>
+                  </div>
+                  <div class="wall"><span>相互独立的 profile</span></div>
+                  <div class="space fish">
+                    <div class="space-head"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><div><b>插件 → Fishball 标签</b><small>~/.dsh/fishball/runtime</small></div><span class="w-btn">+ 为 Fishball 安装</span></div>
+                    <p class="w-muted builtin">自带：任务板 · 心跳 · 顾问</p>
+                    <div class="w-h">Fishball 中已安装</div>
+                    <div class="collapse" data-at="0.32"><div><div class="plug"><span class="n">dsh-idle-compact</span><span class="swap"><span class="chip wait" data-at="0.32" data-until="0.5">Fishball 重启中…</span><span class="toggle on" data-at="0.5"></span></span></div></div></div>
+                    <div class="collapse" data-at="0.62"><div><div class="plug"><span class="n">meow-memory</span><span class="swap"><span class="chip wait" data-at="0.62" data-until="0.78">Fishball 重启中…</span><span class="toggle on" data-at="0.78"></span></span></div></div></div>
+                    <div class="w-h">推荐</div>
+                    <div class="plug"><span class="n">meow-memory</span><span class="swap"><span class="w-btn" data-at="0" data-until="0.48">为 Fishball 安装</span><span class="w-btn pressed" data-at="0.48" data-until="0.62">为 Fishball 安装</span><span class="chip done" data-at="0.62">已安装</span></span></div>
+                    <div class="plug"><span class="n">@a9i5k4/dsh-auto-memory</span><span class="w-btn">为 Fishball 安装</span></div>
+                  </div>
+                  <span class="flyer" data-at="0.2" data-until="0.36">dsh-idle-compact</span>
+                </div>
+              </section>
+
+              <!-- 3 · The Task Board Home -->
+              <section class="screen screen-board" data-chapter="3">
+                <div class="board-head"><span class="ic"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg></span>任务板</div>
+                <div class="stats">
+                  <div class="stat" style="--c:var(--st-progress)"><div class="num"><span class=" swap"><span data-at="0" data-until="0.3">2</span><span data-at="0.3" data-until="0.75">1</span><span data-at="0.75">2</span></span></div><div class="lbl">进行中</div></div>
+                  <div class="stat" style="--c:var(--st-blocked)"><div class="num"><span class=" swap"><span data-at="0" data-until="0.75">2</span><span data-at="0.75">1</span></span></div><div class="lbl">受阻</div></div>
+                  <div class="stat" style="--c:var(--st-review)"><div class="num"><span class=" swap"><span data-at="0" data-until="0.3">0</span><span data-at="0.3" data-until="0.55">1</span><span data-at="0.55">0</span></span></div><div class="lbl">待复核</div></div>
+                  <div class="stat" style="--c:var(--st-watch)"><div class="num"><span class=" swap"><span data-at="0">1</span></span></div><div class="lbl">观察中</div></div>
+                </div>
+                <div class="zone needs">
+                  <div class="zone-h">需要你处理<span class="count swap"><span data-at="0" data-until="0.3">1</span><span data-at="0.3" data-until="0.55">2</span><span data-at="0.55">1</span></span></div>
+                  <div class="task" style="--c:var(--st-blocked)"><span class="dot"></span><span class="t">续期 TLS 证书</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>运维<span aria-hidden="true">·</span>等待你处理</span></div>
+                  <div class="collapse" data-at="0.3" data-until="0.55"><div><div class="task" style="--c:var(--st-review)"><span class="dot"></span><span class="t">发布 shop-api v2.1</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>shop-api 发布<span aria-hidden="true">·</span>复核第 3/3 阶段</span><span class="swap"><span class="w-btn primary" data-at="0" data-until="0.45">批准</span><span class="w-btn primary pressed" data-at="0.45">批准</span></span><span class="w-btn">退回</span></div></div></div>
+                </div>
+                <div class="zone">
+                  <div class="zone-h">运行中<span class="count swap"><span data-at="0" data-until="0.3">2</span><span data-at="0.3" data-until="0.75">1</span><span data-at="0.75">2</span></span></div>
+                  <div class="collapse" data-at="0" data-until="0.3"><div><div class="task" style="--c:var(--st-progress)"><span class="dot"></span><span class="t">发布 shop-api v2.1</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>shop-api 发布<span aria-hidden="true">·</span>1 个会话运行中</span></div></div></div>
+                  <div class="task" style="--c:var(--st-progress)"><span class="dot"></span><span class="t">编写订单 API 参考</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>文档<span aria-hidden="true">·</span>1 个会话运行中</span></div>
+                  <div class="collapse" data-at="0.75"><div><div class="task" style="--c:var(--st-progress)"><span class="dot"></span><span class="t">翻译文档</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>文档<span aria-hidden="true">·</span>1 个会话运行中</span></div></div></div>
+                </div>
+                <div class="zone">
+                  <div class="zone-h">受阻<span class="count swap"><span data-at="0" data-until="0.75">1</span><span data-at="0.75">0</span></span></div>
+                  <div class="collapse" data-at="0" data-until="0.75"><div><div class="task" style="--c:var(--st-blocked)"><span class="dot"></span><span class="t">翻译文档</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>文档<span aria-hidden="true">·</span>等到 09:00</span></div></div></div>
+                  <div class="collapse" data-at="0.75"><div><p class="empty">没有受阻的任务。</p></div></div>
+                </div>
+                <div class="zone">
+                  <div class="zone-h">项目</div>
+                  <div class="proj-tiles"><span class="proj-tile"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>shop-api 发布</span><span class="proj-tile"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>文档</span><span class="proj-tile"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>运维</span><span class="proj-tile"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>默认项目</span></div>
+                </div>
+                <div class="toast" data-at="0.55" data-until="0.75"><svg class="tick" aria-hidden="true"><use href="#check"/></svg>已批准：发布 shop-api v2.1</div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>三步安装</h2>
+        <p>Fishball 以一个整合包发布。它会装好连接器，并为你启动 Fishball 的私有子 DSH。</p>
+      </div>
+      <ol class="steps">
+        <li><h3>添加整合包</h3><p>先退出 DSH，再在终端添加整合包，或在 DSH 的 <b>插件 → 添加插件</b> 中添加。把 <code>web</code> 换成你的 profile 名。</p><div class="cmd"><span class="prompt">$</span><code id="cmd-install">dsh plugin --profile web add dsh-fishball-bundle</code><button class="copy-btn" type="button" data-copy="cmd-install"><span class="copy-idle">复制</span><span class="copy-done" aria-hidden="true">已复制</span><span class="visually-hidden" aria-live="polite" data-copy-status></span></button></div></li>
+        <li><h3>打开 Fishball</h3><p>启动 DSH，点击侧边栏的 <b>Fishball</b>。</p></li>
+        <li><h3>交出一个会话</h3><p>在首次启动向导里选好 Fishball 的模型，然后在任一会话的菜单里选 <b>交给 Fishball</b>。随时可以 <b>收回</b>。</p></li>
+      </ol>
+      <p class="req">需要 DSH <code>0.3.0-rc.2</code> 至 0.3.0 系列，以及 Node.js <code>24.9+</code>。</p>
+    </div>
+  </section>
+
+  <section id="safety" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>本地优先，权限有界</h2>
+        <p>Fishball 能碰什么、不能碰什么。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>本地优先</h3><p>Fishball 运行在你本机的私有子 DSH 中。除非你连接远程目标，数据都留在本机。</p></div>
+        <div class="card"><h3>不直接改文件</h3><p>Fishball 只读取和转达信息。它唯一会写的，是它自己的私有技能。</p></div>
+        <div class="card"><h3>访问有界</h3><p>一个智能体只能接触它自己启动的、或你交给它的会话，你随时可以收回。</p></div>
+        <div class="card"><h3>传输安全</h3><p>明文 HTTP 只接受本机回环地址，每个访问 Token 只显示一次。</p></div>
+      </div>
+      <div class="actions" style="margin-top:2rem">
+        <a class="btn btn-solid" href="https://github.com/Arrosam/dsh-fishball#readme" target="_blank" rel="noopener">阅读完整 README<svg aria-hidden="true"><use href="#ext"/></svg></a>
+        <a class="btn btn-ghost" href="https://www.npmjs.com/package/dsh-fishball-bundle" target="_blank" rel="noopener">npm 包<svg aria-hidden="true"><use href="#ext"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>DSH-Fishball · MIT 许可。更多开源作品见 <a href="../../zh/">areel.org</a></span>
+    <a href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">github.com/Arrosam/dsh-fishball</a>
+  </div>
+</footer>
+</body>
+</html>

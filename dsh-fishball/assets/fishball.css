@@ -1,0 +1,388 @@
+/* ============================================================
+   DSH-FISHBALL — areel.org/dsh-fishball
+   Shared by en/ and zh/: the two pages differ only in copy, so
+   one stylesheet keeps them from drifting apart. Palette is
+   Fishball's own mark (ink #101010, paper #F2F2EE, the magenta
+   eye #EC0A6E); the demo window borrows DSH's light UI and the
+   Task Board's status colours, so it reads as the product.
+   ============================================================ */
+
+:root{
+  color-scheme:dark;
+  --ink-0:#0b0b0d; --ink-1:#101010; --ink-2:#17171a; --ink-3:#202025; --line:#2a2a31;
+  --paper:#f2f2ee; --text:#d6d6d1; --muted:#9b9b96; --dim:#6c6c70;
+  --accent:#ec0a6e; --accent-2:#ff4f9a;
+
+  /* Task Board statuses (fishball-taskboard Home numerals) */
+  --st-progress:#e5007d; --st-blocked:#f59e0b; --st-review:#a78bfa; --st-watch:#3b6fe8;
+  /* Question deck: questions are yellow */
+  --q-question:#eab308;
+
+  /* the demo window: DSH's light surface */
+  --w-bg:#ffffff; --w-side:#f7f7f8; --w-line:#e7e7eb; --w-text:#1b1b1f; --w-muted:#6b6f76; --w-chip:#f1f1f4;
+  /* Design size of the demo window; the script scales it to fit, so the mock looks the same at every viewport. */
+  --win-w:760px; --win-h:520px;
+
+  --sans:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+
+  --maxw:78rem; --gut:clamp(1.25rem, 4vw, 2.5rem); --top-h:3.75rem;
+  /* Scroll distance each tour chapter occupies while the stage stays pinned. */
+  --chapter-scroll:120svh;
+  --ease:cubic-bezier(.2,.7,.2,1); --t:.45s; --t-fast:.25s;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-padding-top:var(--top-h); }
+body{
+  margin:0; background:var(--ink-1); color:var(--text);
+  font-family:var(--sans); font-size:1rem; line-height:1.6;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+::selection{ background:var(--accent); color:#fff; }
+a{ color:inherit; }
+b,strong{ font-weight:600; color:var(--paper); }
+h1,h2,h3,h4,p,ul{ margin:0; }
+h1,h2,h3{ color:var(--paper); line-height:1.15; letter-spacing:-.02em; }
+code,kbd{ font-family:var(--mono); }
+:focus-visible{ outline:2px solid var(--accent-2); outline-offset:2px; border-radius:.25rem; }
+.wrap{ max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gut); }
+.visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ---------- the fish mark ---------- */
+.mark{ width:1.75rem; height:1.75rem; flex:none; }
+/* the symbol reads --mark-tile / --mark-fish / --mark-eye, so a use site can recolour it */
+
+/* ---------- top bar ---------- */
+.top{
+  position:sticky; top:0; z-index:30; height:var(--top-h);
+  background:rgba(16,16,16,.78); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.top .wrap{ height:100%; display:flex; align-items:center; gap:1.25rem; }
+.brand{ white-space:nowrap; display:flex; align-items:center; gap:.625rem; text-decoration:none; font-weight:600; color:var(--paper); }
+.brand .mark{ border-radius:6px; box-shadow:0 0 0 1px var(--line); }
+.top-nav{ display:flex; gap:.25rem; margin-left:auto; }
+.top-nav a,.lang a{
+  font-size:.875rem; color:var(--muted); text-decoration:none; padding:.375rem .625rem; border-radius:.5rem;
+  transition:color var(--t-fast), background-color var(--t-fast);
+}
+.top-nav a:hover,.lang a:hover{ color:var(--paper); background:var(--ink-3); }
+.lang{ display:flex; border:1px solid var(--line); border-radius:.625rem; padding:.125rem; }
+.lang a{ padding:.25rem .5rem; font-size:.8125rem; }
+.lang a[aria-current]{ color:var(--paper); background:var(--ink-3); }
+@media (max-width:640px){ .top-nav .opt{ display:none; } .top .wrap{ gap:.5rem; } }
+
+/* ---------- buttons & command strip ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem; border-radius:.625rem; padding:.625rem 1rem;
+  font:inherit; font-size:.9375rem; font-weight:500; text-decoration:none; cursor:pointer; border:1px solid transparent;
+  transition:background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.btn-solid{ background:var(--accent); color:#fff; }
+.btn-solid:hover{ background:var(--accent-2); }
+.btn-ghost{ border-color:var(--line); color:var(--paper); background:var(--ink-2); }
+.btn-ghost:hover{ background:var(--ink-3); }
+.btn svg{ width:.75rem; height:.75rem; }
+.actions{ display:flex; flex-wrap:wrap; gap:.625rem; }
+
+.cmd{
+  display:flex; align-items:center; gap:.75rem; max-width:100%;
+  border:1px solid var(--line); background:var(--ink-0); border-radius:.75rem; padding:.5rem .5rem .5rem 1rem;
+  font-family:var(--mono); font-size:.8125rem; color:var(--paper);
+}
+.cmd .prompt{ color:var(--accent); user-select:none; }
+.cmd code{ flex:1; min-width:0; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+.copy-btn{
+  flex:none; display:inline-grid; border:1px solid var(--line); background:var(--ink-3); color:var(--text);
+  font:inherit; font-size:.75rem; border-radius:.5rem; padding:.3rem .6rem; cursor:pointer;
+}
+.copy-btn > span{ grid-area:1/1; transition:opacity var(--t-fast); }
+.copy-btn .copy-done{ opacity:0; color:#86efac; }
+.copy-btn[data-state=done] .copy-idle{ opacity:0; }
+.copy-btn[data-state=done] .copy-done{ opacity:1; }
+
+/* ============================================================
+   THE TOUR — sticky scrollytelling
+   The section is N chapters of scroll tall; .stage is pinned
+   with position:sticky while the script maps scroll position to
+   the active chapter (.is-active) and to that chapter's progress
+   --cp (0→1). Cues ([data-at]) switch on at a progress point and
+   off again at [data-until], so the demo plays forward on the way
+   down and rewinds on the way up. Without script the chapters
+   simply stack (see the html:not(.js) block at the end).
+   ============================================================ */
+.tour{ position:relative; background:radial-gradient(60rem 40rem at 78% 30%, rgba(236,10,110,.10), transparent 60%), var(--ink-1); }
+.js .tour{ height:calc(var(--chapter-count, 4) * var(--chapter-scroll) + 100svh); }
+.js .stage{ position:sticky; top:0; height:100svh; padding-top:var(--top-h); overflow:hidden; }
+.stage-grid{
+  height:100%; display:grid; gap:clamp(1.5rem, 4vw, 3.5rem); align-items:center;
+  grid-template-columns:minmax(0, 27rem) minmax(0, 1fr); padding-block:clamp(1rem, 4vh, 2.5rem);
+}
+.deck{ display:flex; flex-direction:column; gap:1.75rem; min-width:0; }
+/* minmax(0,1fr): the nowrap install command must scroll inside its strip, not widen the column */
+.copies{ display:grid; grid-template-columns:minmax(0, 1fr); }
+.copy{ min-width:0; }
+.js .copy, .js .screen, .js .win-label{
+  grid-area:1/1; opacity:0; visibility:hidden;
+  transition:opacity var(--t) var(--ease), transform var(--t) var(--ease), visibility 0s linear var(--t);
+}
+.js .copy{ transform:translateY(1.25rem); }
+.js .copy.is-past{ transform:translateY(-1.25rem); }
+.js .copy.is-active, .js .screen.is-active, .js .win-label.is-active{
+  opacity:1; visibility:visible; transform:none; transition-delay:.08s, .08s, 0s;
+}
+
+.kicker{ display:flex; align-items:center; gap:.625rem; font-family:var(--mono); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-2); margin-bottom:1rem; }
+.kicker .no{ color:var(--dim); }
+.copy h1{ font-size:clamp(2.125rem, 3.8vw, 3.25rem); font-weight:700; }
+.copy h1 em, .copy h2 em{ font-style:normal; color:var(--accent-2); }
+.copy h2{ font-size:clamp(1.625rem, 2.8vw, 2.375rem); font-weight:700; }
+.copy .lede{ margin-top:1.125rem; color:var(--text); font-size:clamp(.9375rem, 1.2vw, 1.0625rem); }
+.copy .points{ margin-top:1.125rem; padding:0; list-style:none; display:grid; gap:.5rem; font-size:.9375rem; color:var(--muted); }
+.copy .points li{ display:flex; gap:.625rem; }
+.copy .points li::before{ content:""; flex:none; width:.375rem; height:.375rem; margin-top:.6rem; border-radius:1px; background:var(--accent); }
+.copy .cmd{ margin-top:1.5rem; }
+.copy .actions{ margin-top:1rem; }
+.scroll-hint{ display:flex; align-items:center; gap:.5rem; margin-top:1.5rem; font-size:.8125rem; color:var(--dim); }
+.scroll-hint svg{ width:1rem; height:1rem; animation:nudge 1.8s var(--ease) infinite; }
+@keyframes nudge{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(4px); } }
+
+/* chapter rail: one button per chapter, its bar filled by that chapter's --cp */
+.rail{ display:grid; grid-template-columns:repeat(var(--chapter-count, 4), 1fr); gap:.5rem; }
+.rail button{
+  display:grid; gap:.375rem; text-align:left; background:none; border:0; padding:0; cursor:pointer;
+  font:inherit; font-size:.75rem; color:var(--dim); transition:color var(--t-fast);
+}
+.rail button:hover, .rail button.is-active{ color:var(--paper); }
+.rail .rail-no{ font-family:var(--mono); color:var(--accent-2); opacity:.7; }
+.rail .bar{ height:2px; border-radius:2px; background:var(--line); overflow:hidden; }
+.rail .bar i{ display:block; height:100%; width:100%; background:var(--accent); transform-origin:left; transform:scaleX(var(--cp, 0)); }
+html:not(.js) .rail{ display:none; }
+
+/* ---------- the demo window ---------- */
+.window-fit{ position:relative; height:100%; min-width:0; min-height:0; }
+.window{
+  position:absolute; left:50%; top:50%; width:var(--win-w); height:var(--win-h);
+  transform:translate(-50%, -50%) scale(var(--fit, 1)); transform-origin:center;
+  display:flex; flex-direction:column; overflow:hidden;
+  background:var(--w-bg); color:var(--w-text); border-radius:14px; font-size:13px; line-height:1.45;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 30px 80px -20px rgba(0,0,0,.7), 0 0 120px -40px rgba(236,10,110,.45);
+}
+.win-bar{ flex:none; display:flex; align-items:center; gap:10px; height:42px; padding:0 14px; border-bottom:1px solid var(--w-line); background:var(--w-side); }
+.win-dots{ display:flex; gap:6px; margin-right:6px; }
+.win-dots i{ width:11px; height:11px; border-radius:50%; background:#dcdce0; }
+.win-title{ display:flex; align-items:center; gap:8px; font-weight:600; }
+.win-title .mark{ width:18px; height:18px; }
+.pill-run{ display:inline-flex; align-items:center; gap:5px; font-size:11px; color:#0f7a4b; background:#e7f7ef; border-radius:99px; padding:1px 8px; }
+.pill-run::before{ content:""; width:6px; height:6px; border-radius:50%; background:#16a34a; }
+.win-labels{ display:grid; margin-left:auto; justify-items:end; }
+.win-label{ font-size:12px; color:var(--w-muted); background:var(--w-bg); border:1px solid var(--w-line); border-radius:7px; padding:2px 10px; white-space:nowrap; }
+.win-body{ position:relative; flex:1; min-height:0; display:grid; }
+.screen{ position:relative; min-height:0; overflow:hidden; }
+
+/* cues: hidden until their chapter reaches data-at, hidden again at data-until */
+.js [data-at]{ opacity:0; transform:translateY(6px); transition:opacity var(--t) var(--ease), transform var(--t) var(--ease), background-color var(--t), border-color var(--t), color var(--t); }
+.js [data-at].is-on{ opacity:1; transform:none; }
+/* a cue that also gives its space back when off (rows moving between zones) */
+.collapse{ display:grid; grid-template-rows:1fr; }
+.js .collapse{ grid-template-rows:0fr; transition:grid-template-rows var(--t) var(--ease), opacity var(--t) var(--ease), transform var(--t) var(--ease); }
+.js .collapse.is-on{ grid-template-rows:1fr; }
+.collapse > *{ min-height:0; overflow:hidden; }
+/* stacked alternatives that cross-fade in one place (status chips, counts) */
+.swap{ display:inline-grid; }
+.swap > *{ grid-area:1/1; }
+.js .swap > [data-at]{ transform:none; }
+
+/* window primitives */
+.chip{ display:inline-flex; align-items:center; gap:5px; font-size:11px; border-radius:6px; padding:1px 7px; background:var(--w-chip); color:var(--w-muted); white-space:nowrap; }
+.chip::before{ content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.chip.plain::before{ display:none; }
+.chip.run{ color:var(--st-progress); background:#fde7f2; }
+.chip.wait{ color:#b45309; background:#fef3c7; }
+.chip.review{ color:#6d28d9; background:#ede9fe; }
+.chip.done{ color:#15803d; background:#dcfce7; }
+.chip.idle{ color:#8b8f96; }
+.w-btn{ display:inline-flex; align-items:center; font-size:11.5px; font-weight:500; border-radius:7px; padding:3px 10px; border:1px solid var(--w-line); background:var(--w-bg); color:var(--w-text); white-space:nowrap; }
+.w-btn.primary{ background:var(--w-text); border-color:var(--w-text); color:#fff; }
+.w-btn.pressed{ box-shadow:0 0 0 3px rgba(236,10,110,.35); }
+.w-muted{ color:var(--w-muted); }
+.w-h{ font-size:11px; font-weight:600; color:var(--w-muted); text-transform:uppercase; letter-spacing:.06em; }
+.folder{ width:13px; height:13px; flex:none; color:var(--w-muted); }
+
+/* ---- screen 0: Fishball's chat ---- */
+.screen-chat{ display:grid; grid-template-columns:190px 1fr; }
+.side{ background:var(--w-side); border-right:1px solid var(--w-line); padding:12px 10px; display:flex; flex-direction:column; gap:3px; }
+.side-item{ display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:7px; font-size:12.5px; }
+.side-item.on{ background:#ececef; font-weight:600; }
+.side-item .mark{ width:15px; height:15px; }
+.side .w-h{ margin:12px 8px 4px; }
+.side-session{ display:flex; align-items:center; gap:7px; padding:5px 8px; font-size:12px; border-radius:7px; }
+.side-session .dot{ width:7px; height:7px; border-radius:50%; background:var(--st-progress); flex:none; }
+.side-session .t{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.side-session .mark{ width:13px; height:13px; opacity:.85; }
+.chat{ display:flex; flex-direction:column; gap:12px; padding:18px 22px; min-height:0; }
+.msg-user{ align-self:flex-end; max-width:78%; background:#f1f1f4; border-radius:14px 14px 4px 14px; padding:9px 13px; }
+.msg-bot{ display:flex; gap:10px; max-width:88%; }
+.msg-bot .mark{ width:24px; height:24px; margin-top:1px; }
+.msg-bot p{ padding-top:2px; }
+.mini-tasks{ display:grid; gap:5px; margin-top:8px; }
+.mini-task{ display:flex; align-items:center; gap:8px; border:1px solid var(--w-line); border-radius:8px; padding:5px 9px; font-size:12px; }
+.mini-task .t{ flex:1; }
+.deck-card{ margin-top:auto; border:1px solid var(--w-line); border-top:3px solid var(--q-question); border-radius:10px; padding:10px 12px; box-shadow:0 8px 24px -12px rgba(0,0,0,.25); }
+.deck-top{ display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--w-muted); }
+.deck-tag{ font-size:10.5px; font-weight:600; color:#854d0e; background:#fef9c3; border-radius:5px; padding:1px 6px; }
+.deck-card h4{ margin:6px 0 2px; font-size:13.5px; color:var(--w-text); }
+.deck-card .opts{ display:flex; gap:6px; margin-top:8px; }
+
+/* ---- screen 1: splitting a goal ---- */
+.screen-split{ padding:18px 22px; display:flex; flex-direction:column; gap:14px; }
+.goal{ display:flex; align-items:center; gap:10px; border:1px dashed #d4d4da; border-radius:10px; padding:9px 12px; }
+.goal .mark{ width:22px; height:22px; }
+.goal b{ color:var(--w-text); }
+.proj-head{ display:flex; align-items:center; gap:8px; font-weight:600; }
+.proj-head .chip{ font-weight:400; }
+.flow{ flex:1; min-height:0; display:grid; grid-template-columns:1.25fr auto 1fr auto 1fr; gap:10px; align-items:start; }
+.stage-col{ display:grid; gap:8px; }
+.stage-col > .w-h{ display:flex; justify-content:space-between; }
+.arrow{ align-self:center; width:22px; color:#c4c4cc; }
+.step{ border:1px solid var(--w-line); border-radius:9px; padding:8px 10px; display:grid; gap:6px; background:var(--w-bg); }
+.step .t{ font-weight:500; font-size:12.5px; }
+.step > .swap{ justify-self:start; }
+.step.review{ border-color:#ddd6fe; }
+.split-foot{ display:flex; align-items:center; gap:10px; border-top:1px solid var(--w-line); padding-top:12px; font-size:12.5px; }
+.split-foot .mark{ width:20px; height:20px; }
+
+/* ---- screen 2: two plugin spaces ---- */
+.screen-plugins{ padding:16px 20px; display:flex; flex-direction:column; }
+.spaces{ position:relative; flex:1; min-height:0; display:grid; grid-template-columns:1fr 34px 1fr; gap:6px; }
+.space{ border:1px solid var(--w-line); border-radius:11px; padding:11px 12px; display:flex; flex-direction:column; gap:7px; min-width:0; }
+.space.fish{ border-color:#f9c2db; background:linear-gradient(180deg, #fff7fb, #fff 40%); }
+.space-head{ display:flex; align-items:center; gap:8px; }
+.space-head .mark{ width:20px; height:20px; }
+.space-head .ws{ width:20px; height:20px; border-radius:5px; background:#ececef; display:grid; place-items:center; color:var(--w-muted); }
+.space-head .ws svg{ width:12px; height:12px; }
+.space-head b{ color:var(--w-text); font-size:13px; display:block; line-height:1.2; }
+.space-head small{ font-size:10.5px; color:var(--w-muted); font-family:var(--mono); }
+.plug{ display:flex; align-items:center; gap:8px; border:1px solid var(--w-line); border-radius:8px; padding:5px 8px; font-size:12px; background:var(--w-bg); }
+.plug .n{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:var(--mono); font-size:11.5px; }
+.plug .swap{ justify-items:end; }
+.toggle{ width:26px; height:15px; border-radius:99px; background:#d4d4da; position:relative; flex:none; }
+.toggle::after{ content:""; position:absolute; top:2px; left:2px; width:11px; height:11px; border-radius:50%; background:#fff; }
+.toggle.on{ background:var(--w-text); }
+.toggle.on::after{ left:13px; }
+.tick{ width:11px; height:11px; flex:none; }
+.space-head .w-btn{ margin-left:auto; }
+.builtin{ font-size:11px; }
+.page-action{ display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px dashed #d4d4da; border-radius:8px; padding:6px 8px; font-size:11px; }
+.space .w-h{ margin-top:3px; }
+.wall{ display:grid; place-items:center; position:relative; }
+.wall::before{ content:""; position:absolute; top:8px; bottom:8px; left:50%; border-left:2px dashed #e1e1e6; }
+.wall span{ position:relative; writing-mode:vertical-rl; font-size:10.5px; color:var(--w-muted); background:var(--w-bg); padding:6px 0; letter-spacing:.06em; }
+.flyer{ position:absolute; left:calc(50% - 50px); top:46%; font-family:var(--mono); font-size:11px; background:var(--accent); color:#fff; border-radius:6px; padding:2px 8px; pointer-events:none; }
+.js .flyer{ opacity:0; transform:translateX(-120px); transition:opacity var(--t), transform .9s var(--ease); }
+.js .flyer.is-on{ opacity:1; transform:translateX(70px); }
+.unchanged{ margin-top:auto; font-size:11px; color:#15803d; display:flex; align-items:center; gap:6px; }
+
+/* ---- screen 3: the Task Board ---- */
+.screen-board{ padding:16px 20px; display:flex; flex-direction:column; gap:10px; }
+.board-head{ display:flex; align-items:center; gap:9px; font-weight:600; font-size:14px; }
+.board-head .ic{ width:22px; height:22px; border-radius:6px; background:var(--st-progress); display:grid; place-items:center; }
+.board-head .ic .mark{ width:14px; height:14px; --mark-tile:transparent; --mark-eye:var(--st-progress); }
+.stats{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+.stat{ border:1px solid var(--w-line); border-top:3px solid var(--c); border-radius:9px; padding:6px 10px; }
+.stat .num{ font-size:22px; font-weight:600; line-height:1.15; }
+.stat .num .swap{ display:grid; }
+.stat .lbl{ font-size:11px; color:var(--w-muted); }
+.zone{ display:grid; gap:5px; }
+.zone-h{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; }
+.zone-h .count{ font-size:10.5px; font-weight:600; min-width:18px; text-align:center; border-radius:5px; background:var(--w-chip); padding:0 5px; }
+.zone.needs{ border:1px solid #ddd6fe; background:#faf8ff; border-radius:10px; padding:7px 9px; }
+.zone.needs .zone-h .count{ background:#7c3aed; color:#fff; }
+.task{ display:flex; align-items:center; gap:9px; border:1px solid var(--w-line); background:var(--w-bg); border-radius:8px; padding:5px 10px; }
+.task .dot{ width:8px; height:8px; border-radius:50%; flex:none; background:var(--c); }
+.task .t{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; font-weight:500; }
+.task .meta{ display:flex; align-items:center; gap:5px; font-size:11px; color:var(--w-muted); white-space:nowrap; }
+.task .meta .folder{ width:11px; height:11px; }
+.empty{ font-size:11.5px; color:var(--w-muted); padding:3px 2px; }
+.toast .tick{ color:#86efac; }
+.toast{ position:absolute; left:50%; bottom:16px; translate:-50% 0; display:flex; align-items:center; gap:7px; font-size:12px; background:var(--w-text); color:#fff; border-radius:8px; padding:6px 12px; box-shadow:0 10px 30px -10px rgba(0,0,0,.5); }
+.proj-tiles{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+.proj-tile{ display:flex; align-items:center; gap:6px; border:1px solid var(--w-line); border-radius:9px; padding:6px 10px; font-weight:600; font-size:12px; white-space:nowrap; overflow:hidden; }
+
+/* Chinese headings: CJK glyphs need no negative tracking */
+:lang(zh) h1, :lang(zh) h2, :lang(zh) h3{ letter-spacing:0; }
+:lang(zh) .kicker{ letter-spacing:.08em; }
+
+/* ---------- below the tour ---------- */
+.sec{ padding-block:clamp(4rem, 10vh, 7rem); border-top:1px solid var(--line); }
+.sec-head{ max-width:44rem; margin-bottom:2.5rem; }
+.sec-head h2{ font-size:clamp(1.75rem, 3vw, 2.5rem); }
+.sec-head p{ margin-top:.75rem; color:var(--muted); }
+.steps{ list-style:none; padding:0; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); counter-reset:step; }
+.steps li{ min-width:0; counter-increment:step; border:1px solid var(--line); background:var(--ink-2); border-radius:1rem; padding:1.25rem 1.25rem 1.375rem; display:grid; grid-template-columns:minmax(0, 1fr); gap:.625rem; align-content:start; }
+.steps li::before{ content:counter(step, decimal-leading-zero); font-family:var(--mono); font-size:.75rem; color:var(--accent-2); }
+.steps h3{ font-size:1.0625rem; }
+.steps p{ color:var(--muted); font-size:.9375rem; }
+.steps .cmd{ margin-top:.25rem; }
+.req{ margin-top:1.25rem; font-size:.875rem; color:var(--dim); }
+.req code{ color:var(--text); }
+.grid-2{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+.card{ border:1px solid var(--line); background:var(--ink-2); border-radius:1rem; padding:1.25rem; }
+.card h3{ font-size:1rem; margin-bottom:.375rem; }
+.card p{ color:var(--muted); font-size:.9375rem; }
+.foot{ border-top:1px solid var(--line); padding-block:2rem; font-size:.8125rem; color:var(--dim); }
+.foot .wrap{ display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; }
+.foot a{ color:var(--muted); }
+
+/* ---------- narrow screens: copy above, window below ---------- */
+@media (max-width:900px){
+  .stage-grid{ grid-template-columns:minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr); align-items:stretch; gap:1rem; }
+  .deck{ gap:.875rem; }
+  .js .copy .points, .js .copy .actions, .js .scroll-hint{ display:none; }
+  .copy .lede{ margin-top:.625rem; font-size:.875rem; }
+  .copy .cmd{ margin-top:.75rem; }
+  .rail .label{ display:none; }
+  .js .copy .cmd{ display:none; }
+  .copy h1{ font-size:clamp(1.75rem, 8vw, 2.25rem); }
+  .copy h2{ font-size:clamp(1.375rem, 6vw, 1.75rem); }
+  /* a narrower, taller design size, so the mock stays legible once scaled to a phone */
+  :root{ --win-w:440px; --win-h:600px; }
+  .screen-split{ gap:10px; }
+  .step{ padding:6px 9px; gap:4px; }
+  .screen-chat{ grid-template-columns:1fr; }
+  .side{ display:none; }
+  .flow{ grid-template-columns:1fr; gap:8px; }
+  .flow .arrow{ display:none; }
+  .spaces{ grid-template-columns:1fr; grid-template-rows:auto auto 1fr; }
+  .wall{ height:22px; }
+  .wall::before{ top:50%; bottom:auto; left:8px; right:8px; border-left:0; border-top:2px dashed #e1e1e6; }
+  .wall span{ writing-mode:horizontal-tb; padding:0 8px; }
+  .plug.extra, .flyer, .unchanged{ display:none; }
+  .proj-tiles{ grid-template-columns:repeat(2, 1fr); }
+  .task .meta{ display:none; }
+  /* pin the scaled window under the rail instead of floating mid-gap */
+  .window{ top:0; transform:translateX(-50%) scale(var(--fit, 1)); transform-origin:top center; }
+}
+
+/* ---------- short desktop screens (13" laptops): every chapter reserves the tallest chapter's height ---------- */
+@media (min-width:901px) and (max-height:760px){
+  .js .copy .points, .js .scroll-hint{ display:none; }
+  .copy h1{ font-size:clamp(2rem, 3.2vw, 2.75rem); }
+  .copy .lede{ margin-top:.75rem; }
+  .copy .cmd{ margin-top:1rem; }
+  .deck{ gap:1.25rem; }
+}
+
+/* ---------- motion & no-script fallbacks ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ transition-duration:0s !important; transition-delay:0s !important; animation:none !important; }
+}
+/* Without script nothing pins: the four chapters' copy is followed by the window showing all four screens in their final state. */
+html:not(.js) .stage-grid{ display:block; padding-block:3rem; }
+html:not(.js) .copy{ margin-bottom:2rem; }
+html:not(.js) .window-fit{ height:auto; margin-top:2rem; overflow-x:auto; }
+html:not(.js) .window{ position:relative; left:auto; top:auto; transform:none; height:auto; }
+html:not(.js) .win-labels{ display:none; }
+html:not(.js) .screen{ min-height:var(--win-h); border-bottom:1px solid var(--w-line); }
+html:not(.js) [data-until]{ display:none; }

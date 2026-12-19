@@ -21,6 +21,11 @@ and each page carries its own copy of the design tokens.
 | `hydrogen/en/` | Hydrogen's official site, in English |
 | `hydrogen/zh/` | Hydrogen's official site, in Chinese |
 | `hydrogen/favicon.svg` | Hydrogen's own mark — a copy of the app's `web/public/favicon.svg` |
+| `dsh-fishball/` | Language stub — redirects to `dsh-fishball/en/` or `dsh-fishball/zh/` |
+| `dsh-fishball/en/` | DSH-Fishball's official site, in English: a scroll-driven tour (sticky stage) of task splitting, its own plugin space and the Task Board |
+| `dsh-fishball/zh/` | DSH-Fishball's official site, in Chinese |
+| `dsh-fishball/assets/` | The one stylesheet and script both DSH-Fishball pages share — unlike the other pages, which carry their own copies, because these two differ only in copy |
+| `dsh-fishball/favicon.svg` | DSH-Fishball's mark — FishMark on the launcher's ink tile |
 
 ### `en/` and `zh/`
 
