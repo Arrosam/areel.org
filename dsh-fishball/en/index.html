@@ -1,277 +1,256 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSH-Fishball — a personal agent for DeepSeek Harness</title>
-<meta name="description" content="Fishball looks after your other DeepSeek Harness sessions: it splits goals into work, keeps its own plugins, and shows everything in flight on one Task Board. Local, private, open source.">
-<meta name="theme-color" content="#101010">
-<meta name="color-scheme" content="dark">
-
-<meta property="og:title" content="DSH-Fishball — a personal agent for DeepSeek Harness">
-<meta property="og:description" content="A personal agent for DeepSeek Harness that splits goals into work, keeps its own plugins and runs one Task Board.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://areel.org/dsh-fishball/en/">
-<link rel="canonical" href="https://areel.org/dsh-fishball/en/">
-<link rel="alternate" hreflang="en" href="https://areel.org/dsh-fishball/en/">
-<link rel="alternate" hreflang="zh" href="https://areel.org/dsh-fishball/zh/">
-<link rel="alternate" hreflang="x-default" href="https://areel.org/dsh-fishball/">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-
-<!-- Marks the page as scripted before first paint, so the pinned tour never flashes its no-script layout. -->
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="../assets/fishball.css">
-<script src="../assets/fishball.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH-Fishball — An open-source personal agent</title>
+  <meta name="description" content="Tell Fishball what you need. It runs coding agents, organises long projects and tracks tasks, keeping questions on cards until you’re ready.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1b131c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fffafb">
+  <!-- Picked before the first paint, so a dark page never flashes light. fishball.js takes it from here. -->
+  <script>document.documentElement.dataset.theme = /^(light|dark)$/.exec(new URLSearchParams(location.search).get("theme"))?.[0] ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <meta property="og:title" content="DSH-Fishball — An open-source personal agent">
+  <meta property="og:description" content="Tell Fishball what you need. It runs coding agents, organises long projects and tracks tasks, keeping questions on cards until you’re ready.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.areel.org/dsh-fishball/en/">
+  <meta property="og:site_name" content="DSH-Fishball">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://www.areel.org/dsh-fishball/assets/share-en.9bd9c385.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Constructivist painting: a black fish with a pink eye in a pale circle, loose squares falling into line around it. Text: Too much to do? Leave it to Fishball.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.areel.org/dsh-fishball/en/">
+  <link rel="alternate" hreflang="zh" href="https://www.areel.org/dsh-fishball/zh/">
+  <link rel="alternate" hreflang="en" href="https://www.areel.org/dsh-fishball/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.areel.org/dsh-fishball/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/fishball.40b5b780.css">
+  <link rel="stylesheet" href="../assets/tour.08d88c26.css">
+  <link rel="stylesheet" href="../assets/workspace.fa7eb2e4.css">
+  <link rel="stylesheet" href="../assets/deck.7eccda1a.css">
+  <script defer src="../assets/deck.cbf9f4f8.js"></script>
+  <script defer src="../assets/workspace.effcf393.js"></script>
+  <script defer src="../assets/gestures.33ed0a40.js"></script>
+  <script defer src="../assets/painting.b100e9fd.js"></script>
+  <script defer src="../assets/shoal.fd7b84fb.js"></script>
+  <script defer src="../assets/catalog.4991ce8b.js"></script>
+  <script defer src="../assets/snapshot.6d66a4d8.js"></script>
+  <script defer src="../assets/vortex.874622e5.js"></script>
+  <script defer src="../assets/tunnel.ca6ad12d.js"></script>
+  <script defer src="../assets/rehearsal.566e7ce9.js"></script>
+  <script defer src="../assets/fishball.e02e9812.js"></script>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <!-- FishMark from Arrosam/fishball, on the launcher's ink tile; colours come from CSS custom properties so each use can recolour it. -->
-  <symbol id="fish" viewBox="0 0 24 24">
-    <rect width="24" height="24" rx="5" fill="var(--mark-tile, #101010)"/>
-    <path d="M7.4 16.6V9.9l3.9-4.3h7.1v7.1l-4.3 3.9zM7.4 16.6 2.6 21.4h4.8z" fill="var(--mark-fish, #F2F2EE)"/>
-    <path d="M14.6 7.4h2v2h-2z" fill="var(--mark-eye, #EC0A6E)"/>
-  </symbol>
-  <symbol id="ext" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="folder" viewBox="0 0 16 16"><path d="M1.75 3.5A1.25 1.25 0 0 1 3 2.25h3.1l1.6 1.6H13A1.25 1.25 0 0 1 14.25 5.1v7.4A1.25 1.25 0 0 1 13 13.75H3A1.25 1.25 0 0 1 1.75 12.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
-  <symbol id="check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="arrow" viewBox="0 0 22 12"><path d="M1 6h18M14 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="layers" viewBox="0 0 16 16"><path d="m8 2 6 3-6 3-6-3zM2 8.5l6 3 6-3M2 11.5l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
-</svg>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#tour"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg>DSH-Fishball</a>
-    <nav class="top-nav">
-      <a class="opt" href="#tour">Tour</a>
-      <a href="#install">Install</a>
-      <a class="opt" href="../../en/">areel.org</a>
-      <a class="opt" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">GitHub</a>
-    </nav>
-    <div class="lang">
-      <a href="../en/" hreflang="en" lang="en" aria-current="page">EN</a>
-      <a href="../zh/" hreflang="zh" lang="zh-CN">中文</a>
-    </div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="../favicon.svg" width="36" height="36" alt="">DSH-Fishball</a>
+  <nav aria-label="Main navigation">
+    <a href="#tour">Demo</a>
+    <a href="#install">Install</a>
+  </nav>
+  <div class="options">
+    <a class="lang" lang="zh-CN" hreflang="zh" href="../zh/"><svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20m-10-10q-9 10 0 20 9-10 0-20Z"/></svg>中文</a>
+    <button hidden id="theme" data-dark="Switch to dark mode" data-light="Switch to light mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
   </div>
 </header>
-
-<main>
-  <!-- The tour: a pinned stage whose chapters advance with the scroll (see assets/fishball.js). -->
-  <section id="tour" class="tour" data-tour aria-label="How Fishball works, chapter by chapter">
+<main id="main">
+  <div class="story">
     <div class="stage">
-      <div class="wrap stage-grid">
-        <div class="deck">
-          <div class="copies">
-          <article class="copy" data-chapter="0">
-            <p class="kicker">Fishball for DeepSeek Harness</p>
-            <h1>One session watches.<br><em>The rest do the work.</em></h1>
-            <p class="lede">Fishball is a personal agent that looks after your other DSH sessions. It stays on your machine, keeps your data private, and brings you only what really needs you.</p>
-            <div class="cmd"><span class="prompt">$</span><code id="cmd-tour">dsh plugin --profile web add <span class="arg">dsh-fishball-bundle</span></code><button class="copy-btn" type="button" data-copy="cmd-tour"><span class="copy-idle">Copy</span><span class="copy-done" aria-hidden="true">Copied</span><span class="visually-hidden" aria-live="polite" data-copy-status></span></button></div>
-            <div class="actions">
-              <a class="btn btn-solid" href="#install">Install</a>
-              <a class="btn btn-ghost" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#ext"/></svg></a>
-            </div>
-            <p class="scroll-hint"><svg aria-hidden="true"><use href="#down"/></svg>Scroll to see it work</p>
+      <div class="welcome">
+        <p>An open-source personal agent</p>
+        <h1>Too much to do?<br> Leave it to <em>Fishball</em>.</h1>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+      <a class="cue" href="#tour">Scroll to see Fishball at work<svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      <div class="ecosystem" aria-hidden="true">
+            <svg class="hub" viewBox="-40 -40 238 238" aria-hidden="true">
+              <circle cx="79" cy="79" r="115" fill="none" stroke="var(--spot)" stroke-opacity=".24"/>
+              <circle cx="79" cy="79" r="106" fill="var(--poster)"/>
+              <path fill="currentColor" d="M48 110V43L87 0H158V71L115 110ZM48 110L0 158H48Z"/>
+              <path fill="var(--spot)" d="M120 18H140V38H120Z"/>
+            </svg>
+          <i class="ripple"></i><i class="ripple"></i><i class="ripple"></i>
+          <!-- icons -->
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/13.98352efe.webp" alt=""><span>natural-korean</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/27.ea0a6a04.webp" alt=""><span>execution-narration</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/34.a695efdf.webp" alt=""><span>cyberegg</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/46.03d0f042.webp" alt=""><span>error-radar</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/47.af797d23.webp" alt=""><span>ide-hub</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/50.8c7e5a8c.webp" alt=""><span>stall-guard</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/51.293a5551.webp" alt=""><span>test-autofix</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/61.1cc85f0c.webp" alt=""><span>work-out</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/94.7061b697.webp" alt=""><span>session-copy</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/95.5c0db781.webp" alt=""><span>session-rewind</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/107.d70298d7.webp" alt=""><span>api-limit</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/128.020370f2.webp" alt=""><span>namecards</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/157.901dd6be.webp" alt=""><span>credit-expiry</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/159.8f7cce6f.webp" alt=""><span>work-assistant</span></div>
+          <div class="drifter"><img loading="lazy" decoding="async" src="../assets/plugins/161.bdf1e78e.webp" alt=""><span>peak-reminder</span></div>
+          <!-- /icons -->
+      </div>
+      <div class="tourbody wrap">
+        <div class="narrative" aria-live="polite">
+          <article id="tour" data-step="problem" data-chapter="1" tabindex="-1">
+            <small>01 / 08　Overload · 1/3</small>
+            <h2><span>You can’t watch</span> <span>every session</span></h2>
+            <p>The app crashes, the schedule needs a yes, and a game level is waiting for a playtest. You can open more sessions, but you can’t give them all your attention.</p>
           </article>
-          <article class="copy" data-chapter="1">
-            <p class="kicker"><span class="no">01</span>Split the work</p>
-            <h2>A big goal becomes <em>work sessions can do</em></h2>
-            <p class="lede">Fishball plans a goal as tasks in a Project. A task can follow a procedure: ordered stages, each made of steps that run in parallel. Every step is handed to its own DSH session.</p>
-            <ul class="points"><li>Steps in one stage run side by side; the next stage starts once they are done.</li><li>A finished step's session is stopped and released.</li><li>Review steps wait for your Approve or Send back.</li></ul>
+          <article id="tangle" data-step="tangle" data-chapter="1" tabindex="-1">
+            <small>01 / 08　One chat · 2/3</small>
+            <h2><span>Too many topics,</span> <span>and you both</span> <span>lose track</span></h2>
+            <p>Several tasks take turns in one chat. You forget where you were, and the agent answers the wrong one.</p>
           </article>
-          <article class="copy" data-chapter="2">
-            <p class="kicker"><span class="no">02</span>Its own plugin space</p>
-            <h2>Fishball keeps <em>plugins of its own</em></h2>
-            <p class="lede">Fishball runs in a private child DSH with a profile of its own. Install a plugin for Fishball alone from the Fishball tab on your Plugins page, or send one you already use with <b>Install to Fishball</b> on its page. Your own DSH's plugins stay as they were.</p>
-            <ul class="points"><li>Task board, heartbeat and consultant come built in.</li><li>The Fishball tab also offers a list of recommended plugins.</li><li>Your main DSH runs every install; Fishball restarts to pick it up.</li></ul>
+          <article id="extend" data-step="extend" data-chapter="1" tabindex="-1">
+            <small>01 / 08　Closed off · 3/3</small>
+            <h2><span>The feature</span> <span>you want</span> <span>won’t fit</span></h2>
+            <p>Most personal agents are hard to extend in depth. Adding a tool of your own often leads nowhere.</p>
           </article>
-          <article class="copy" data-chapter="3">
-            <p class="kicker"><span class="no">03</span>Task board</p>
-            <h2>Everything in flight, <em>on one board</em></h2>
-            <p class="lede">The Task Board keeps Fishball's work and watching tasks in Projects, together with the sessions working on them. Four numbers show what is in progress, blocked, awaiting review or being watched, and Needs you puts what waits for you on top.</p>
-            <ul class="points"><li>You approve, send back, drop or reopen; Fishball edits the rest.</li><li>A running session holds its task In progress; a session waiting for you holds it Blocked.</li><li>Watching tasks wake Fishball each time what they watch happens.</li></ul>
+          <article id="fishball" data-step="overview" data-chapter="2" tabindex="-1">
+            <small>02 / 08　Fishball · 1/3</small>
+            <h2><span>Make your</span> <span>personal agent</span> <span>truly personal</span></h2>
+            <p aria-describedby="note-dsh">Tell Fishball what you need. It runs coding agents for <span class="starred">you.<span aria-hidden="true">*</span></span><span class="heard"> (see footnote)</span></p>
+            <p class="footnote" id="note-dsh" role="note"><span aria-hidden="true">* </span><span class="heard">Footnote: </span>More in development. Currently supports DSH only.</p>
           </article>
-          </div>
-          <nav class="rail" data-rail aria-label="Tour chapters">
-            <button type="button" data-chapter="0" aria-label="00 Overview"><span class="rail-no">00</span><span class="label">Overview</span><span class="bar"><i></i></span></button>
-            <button type="button" data-chapter="1" aria-label="01 Split the work"><span class="rail-no">01</span><span class="label">Split the work</span><span class="bar"><i></i></span></button>
-            <button type="button" data-chapter="2" aria-label="02 Own plugins"><span class="rail-no">02</span><span class="label">Own plugins</span><span class="bar"><i></i></span></button>
-            <button type="button" data-chapter="3" aria-label="03 Task board"><span class="rail-no">03</span><span class="label">Task board</span><span class="bar"><i></i></span></button>
-          </nav>
+          <article id="chat" data-step="chat" data-chapter="2" tabindex="-1">
+            <small>02 / 08　Ask · 2/3</small>
+            <h2><span>Start with</span> <span>a simple request</span></h2>
+            <p>Try “The Fishball app crashes on launch. Please fix it.”</p>
+          </article>
+          <article id="session" data-step="session" data-chapter="2" tabindex="-1">
+            <small>02 / 08　Session · 3/3</small>
+            <h2><span>See the work</span> <span>in progress</span></h2>
+            <p>Fishball starts a DSH session, gives it your instructions and follows up. Open the session whenever you want a closer look.</p>
+          </article>
+          <article id="project" data-step="projects" data-chapter="3" tabindex="-1">
+            <small>03 / 08　Projects</small>
+            <h2><span>One project,</span> <span>one journey</span></h2>
+            <p>Spending months on an app? Fishball creates a project with its own session. Development, work and life stay apart, and you can pick any of them up whenever you like.</p>
+          </article>
+          <article id="milestones" data-step="milestones" data-chapter="4" tabindex="-1">
+            <small>04 / 08　Milestones · 1/3</small>
+            <h2><span>Give each</span> <span>milestone a home</span></h2>
+            <p>Give the settings redesign its own sub-project and conversation, right under the Fishball app.</p>
+          </article>
+          <article id="finish" data-step="finish" data-chapter="4" tabindex="-1">
+            <small>04 / 08　Finish · 2/3</small>
+            <h2><span>Finished</span> <span>the redesign?</span></h2>
+            <p>Open the sub-project, choose Archive project and confirm.</p>
+          </article>
+          <article id="archive" data-step="archive" data-chapter="4" tabindex="-1">
+            <small>04 / 08　Archive · 3/3</small>
+            <h2><span>Keep finished</span> <span>work in the</span> <span>project’s history</span></h2>
+            <p>Find it under Archived on the board’s home screen whenever you want to look back.</p>
+          </article>
+          <article id="board" data-step="board" data-chapter="5" tabindex="-1">
+            <small>05 / 08　Board</small>
+            <h2><span>What comes</span> <span>next?</span></h2>
+            <p>Each project has a board. Fishball plans the workflow and the board tracks each task automatically. Once the API is settled, the interface and back end can run in parallel.</p>
+          </article>
+          <article id="tasks" data-step="models" data-chapter="6" tabindex="-1">
+            <small>06 / 08　Tasks · 1/2</small>
+            <h2><span>Every task has</span> <span>its own session</span></h2>
+            <p>An inexpensive model keeps things moving. Your strongest model plans the hardest work.</p>
+          </article>
+          <article id="work" data-step="work" data-chapter="6" tabindex="-1">
+            <small>06 / 08　Work · 2/2</small>
+            <h2><span>Get a short report</span></h2>
+            <p aria-describedby="note-risk">Your task session directs DSH, answers questions it can resolve and handles permission <span class="starred">requests<span aria-hidden="true">*</span></span><span class="heard"> (see footnote)</span>. You get a short summary.</p>
+            <p class="footnote" id="note-risk" role="note"><span aria-hidden="true">* </span><span class="heard">Footnote: </span>You can let Fishball approve high-risk actions in settings, at your own risk.</p>
+          </article>
+          <article id="question" data-step="cards" data-chapter="7" tabindex="-1">
+            <small>07 / 08　Cards</small>
+            <h2><span>Keep talking,</span> <span>no matter how</span> <span>many questions</span> <span>pile up</span></h2>
+            <p>Questions never block your project conversation. They wait on cards alongside review requests. Open them one at a time, at your own pace.</p>
+          </article>
+          <article id="plugins" data-step="plugins" data-chapter="8" tabindex="-1">
+            <small>08 / 08　Plugins</small>
+            <h2><span>Make Fishball yours</span></h2>
+            <p>Built on DSH, Fishball works with almost all native DSH plugins. From memory to utilities, reshape every detail of the agent loop and interface. Fishball is open source under the MIT License.</p>
+            <div class="plugin-note">Community DSH plugins · optional · check each plugin for compatibility</div>
+            <div class="plugin-actions"><button hidden data-pause data-play="Resume" type="button">Pause motion</button><a href="../NOTICES.txt">Plugin list &amp; licences</a></div>
+          </article>
         </div>
-
-        <div class="window-fit">
-          <!-- A mock of Fishball inside DSH. Decorative: the copy beside it says the same in words. -->
-          <div class="window" aria-hidden="true">
-            <div class="win-bar">
-              <span class="win-dots"><i></i><i></i><i></i></span>
-              <span class="win-title"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg>Fishball</span>
-              <span class="pill-run">running</span>
-              <span class="win-labels"><span class="win-label" data-chapter="0">Fishball</span><span class="win-label" data-chapter="1">Task board · shop-api release</span><span class="win-label" data-chapter="2">Plugins · Fishball</span><span class="win-label" data-chapter="3">Task board</span></span>
-            </div>
-            <div class="win-body">
-
-              <!-- 0 · Fishball's chat -->
-              <section class="screen screen-chat" data-chapter="0">
-                <div class="side">
-                  <div class="side-item on"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg>Fishball</div>
-                  <div class="side-item"><svg class="folder" aria-hidden="true"><use href="#layers"/></svg>Plugins</div>
-                  <div class="w-h">Sessions</div>
-                  <div class="side-session" data-at="0.3"><span class="dot"></span><span class="t">Run the orders tests</span><svg class="mark" aria-hidden="true"><use href="#fish"/></svg></div>
-                  <div class="side-session" data-at="0.36"><span class="dot"></span><span class="t">Validate orders with zod</span><svg class="mark" aria-hidden="true"><use href="#fish"/></svg></div>
-                  <div class="side-session" data-at="0.42"><span class="dot"></span><span class="t">Add cancel-order test</span><svg class="mark" aria-hidden="true"><use href="#fish"/></svg></div>
-                  <div class="side-session"><span class="dot" style="background:#c4c4cc"></span><span class="t">Untitled</span></div>
-                </div>
-                <div class="chat">
-                  <div class="msg-user" data-at="0">Get the shop-api release out this week. Only bring me what needs me.</div>
-                  <div class="msg-bot" data-at="0"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><p>On it. I'll plan it on the Task Board and hand each part to its own session.</p></div>
-                  <div class="msg-bot" data-at="0.2"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><div><p>Three sessions are working on it now:</p>
-                    <div class="mini-tasks"><div class="mini-task" data-at="0.3"><span class="t">Run the orders tests</span><span class="chip run">session running</span></div><div class="mini-task" data-at="0.36"><span class="t">Validate orders with zod</span><span class="chip run">session running</span></div><div class="mini-task" data-at="0.42"><span class="t">Add cancel-order test</span><span class="chip run">session running</span></div></div></div>
-                  </div>
-                  <div class="deck-card" data-at="0.6">
-                    <div class="deck-top"><span class="deck-tag">Question</span>Waiting for you · 1</div>
-                    <p class="w-muted">Run the orders tests asks</p>
-                    <h4>Two tests are flaky on CI. Skip them for this release?</h4>
-                    <p class="w-muted">Both pass locally; they time out on the CI runner.</p>
-                    <div class="opts"><span class="w-btn primary">Skip them</span><span class="w-btn">Fix them first</span></div>
-                  </div>
-                </div>
-              </section>
-
-              <!-- 1 · Splitting a goal into stages of parallel steps -->
-              <section class="screen screen-split" data-chapter="1">
-                <div class="goal" data-at="0.04"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><span class="w-muted">Goal</span><b>Get the shop-api release out this week</b></div>
-                <div class="proj-head" data-at="0.12"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg><span class="w-muted">shop-api release</span><span aria-hidden="true">/</span>Ship shop-api v2.1<span class="chip plain">Procedure · 3 stages</span></div>
-                <div class="flow">
-                  <div class="stage-col">
-                    <div class="w-h" data-at="0.16"><span>Stage 1</span><span>3 in parallel</span></div>
-                    <div class="step" data-at="0.2"><span class="t">Run the orders tests</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.32">no session</span><span class="chip run" data-at="0.32" data-until="0.62">session running</span><span class="chip done" data-at="0.62">Done</span></span></div>
-                    <div class="step" data-at="0.25"><span class="t">Validate orders with zod</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.32">no session</span><span class="chip run" data-at="0.32" data-until="0.62">session running</span><span class="chip done" data-at="0.62">Done</span></span></div>
-                    <div class="step" data-at="0.3"><span class="t">Add cancel-order test</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.32">no session</span><span class="chip run" data-at="0.32" data-until="0.62">session running</span><span class="chip done" data-at="0.62">Done</span></span></div>
-                  </div>
-                  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-                  <div class="stage-col">
-                    <div class="w-h" data-at="0.36">Stage 2</div>
-                    <div class="step" data-at="0.4"><span class="t">Write the release notes</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.62">waits for the stage before</span><span class="chip run" data-at="0.62" data-until="0.82">session running</span><span class="chip done" data-at="0.82">Done</span></span></div>
-                  </div>
-                  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-                  <div class="stage-col">
-                    <div class="w-h" data-at="0.44">Stage 3 · Review</div>
-                    <div class="step review" data-at="0.48"><span class="t">Tag the shop-api release</span><span class="swap"><span class="chip idle" data-at="0" data-until="0.82">waits for the stage before</span><span class="chip review" data-at="0.82">Awaiting review</span></span></div>
-                  </div>
-                </div>
-                <div class="split-foot"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><span class="swap"><span data-at="0" data-until="0.32">Planning the release as three stages…</span><span data-at="0.32" data-until="0.62">Three sessions are working in parallel.</span><span data-at="0.62" data-until="0.82">Stage 1 done. Its sessions are released; the release notes started.</span><span data-at="0.82">Everything else is done. The last stage waits for your review.</span></span></div>
-              </section>
-
-              <!-- 2 · Fishball's own plugin space, next to (not inside) yours -->
-              <section class="screen screen-plugins" data-chapter="2">
-                <div class="spaces">
-                  <div class="space">
-                    <div class="space-head"><span class="ws"><svg aria-hidden="true"><use href="#layers"/></svg></span><div><b>Your DSH</b><small>profile · web</small></div></div>
-                    <div class="plug extra"><span class="n">dsh-smart-prompt</span><span class="toggle on"></span></div>
-                    <div class="plug"><span class="n">dsh-model-quick-selector</span><span class="toggle on"></span></div>
-                    <div class="plug"><span class="n">dsh-idle-compact</span><span class="toggle on"></span></div>
-                    <div class="page-action"><span class="w-muted">dsh-idle-compact · on its plugin page</span><span class="swap"><span class="w-btn" data-at="0" data-until="0.18">Install to Fishball</span><span class="w-btn pressed" data-at="0.18" data-until="0.32">Install to Fishball</span><span class="w-btn" data-at="0.32">Uninstall from Fishball</span></span></div>
-                    <div class="unchanged" data-at="0.85"><svg class="tick" aria-hidden="true"><use href="#check"/></svg>Your DSH's own plugins: unchanged</div>
-                  </div>
-                  <div class="wall"><span>separate profiles</span></div>
-                  <div class="space fish">
-                    <div class="space-head"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg><div><b>Plugins → Fishball tab</b><small>~/.dsh/fishball/runtime</small></div><span class="w-btn">+ Install for Fishball</span></div>
-                    <p class="w-muted builtin">Built in: task board · heartbeat · consultant</p>
-                    <div class="w-h">Installed for Fishball</div>
-                    <div class="collapse" data-at="0.32"><div><div class="plug"><span class="n">dsh-idle-compact</span><span class="swap"><span class="chip wait" data-at="0.32" data-until="0.5">Fishball restarts…</span><span class="toggle on" data-at="0.5"></span></span></div></div></div>
-                    <div class="collapse" data-at="0.62"><div><div class="plug"><span class="n">meow-memory</span><span class="swap"><span class="chip wait" data-at="0.62" data-until="0.78">Fishball restarts…</span><span class="toggle on" data-at="0.78"></span></span></div></div></div>
-                    <div class="w-h">Recommended</div>
-                    <div class="plug"><span class="n">meow-memory</span><span class="swap"><span class="w-btn" data-at="0" data-until="0.48">Install for Fishball</span><span class="w-btn pressed" data-at="0.48" data-until="0.62">Install for Fishball</span><span class="chip done" data-at="0.62">Installed</span></span></div>
-                    <div class="plug"><span class="n">@a9i5k4/dsh-auto-memory</span><span class="w-btn">Install for Fishball</span></div>
-                  </div>
-                  <span class="flyer" data-at="0.2" data-until="0.36">dsh-idle-compact</span>
-                </div>
-              </section>
-
-              <!-- 3 · The Task Board Home -->
-              <section class="screen screen-board" data-chapter="3">
-                <div class="board-head"><span class="ic"><svg class="mark" aria-hidden="true"><use href="#fish"/></svg></span>Task board</div>
-                <div class="stats">
-                  <div class="stat" style="--c:var(--st-progress)"><div class="num"><span class=" swap"><span data-at="0" data-until="0.3">2</span><span data-at="0.3" data-until="0.75">1</span><span data-at="0.75">2</span></span></div><div class="lbl">In progress</div></div>
-                  <div class="stat" style="--c:var(--st-blocked)"><div class="num"><span class=" swap"><span data-at="0" data-until="0.75">2</span><span data-at="0.75">1</span></span></div><div class="lbl">Blocked</div></div>
-                  <div class="stat" style="--c:var(--st-review)"><div class="num"><span class=" swap"><span data-at="0" data-until="0.3">0</span><span data-at="0.3" data-until="0.55">1</span><span data-at="0.55">0</span></span></div><div class="lbl">Awaiting review</div></div>
-                  <div class="stat" style="--c:var(--st-watch)"><div class="num"><span class=" swap"><span data-at="0">1</span></span></div><div class="lbl">Watching</div></div>
-                </div>
-                <div class="zone needs">
-                  <div class="zone-h">Needs you<span class="count swap"><span data-at="0" data-until="0.3">1</span><span data-at="0.3" data-until="0.55">2</span><span data-at="0.55">1</span></span></div>
-                  <div class="task" style="--c:var(--st-blocked)"><span class="dot"></span><span class="t">Renew the TLS certificate</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>ops<span aria-hidden="true">·</span>Waiting for you</span></div>
-                  <div class="collapse" data-at="0.3" data-until="0.55"><div><div class="task" style="--c:var(--st-review)"><span class="dot"></span><span class="t">Ship shop-api v2.1</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>shop-api release<span aria-hidden="true">·</span>Review stage 3/3</span><span class="swap"><span class="w-btn primary" data-at="0" data-until="0.45">Approve</span><span class="w-btn primary pressed" data-at="0.45">Approve</span></span><span class="w-btn">Send back</span></div></div></div>
-                </div>
-                <div class="zone">
-                  <div class="zone-h">Running<span class="count swap"><span data-at="0" data-until="0.3">2</span><span data-at="0.3" data-until="0.75">1</span><span data-at="0.75">2</span></span></div>
-                  <div class="collapse" data-at="0" data-until="0.3"><div><div class="task" style="--c:var(--st-progress)"><span class="dot"></span><span class="t">Ship shop-api v2.1</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>shop-api release<span aria-hidden="true">·</span>1 session running</span></div></div></div>
-                  <div class="task" style="--c:var(--st-progress)"><span class="dot"></span><span class="t">Write the orders API reference</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>docs<span aria-hidden="true">·</span>1 session running</span></div>
-                  <div class="collapse" data-at="0.75"><div><div class="task" style="--c:var(--st-progress)"><span class="dot"></span><span class="t">Translate the docs</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>docs<span aria-hidden="true">·</span>1 session running</span></div></div></div>
-                </div>
-                <div class="zone">
-                  <div class="zone-h">Blocked<span class="count swap"><span data-at="0" data-until="0.75">1</span><span data-at="0.75">0</span></span></div>
-                  <div class="collapse" data-at="0" data-until="0.75"><div><div class="task" style="--c:var(--st-blocked)"><span class="dot"></span><span class="t">Translate the docs</span><span class="meta"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>docs<span aria-hidden="true">·</span>Waiting until 09:00</span></div></div></div>
-                  <div class="collapse" data-at="0.75"><div><p class="empty">Nothing blocked.</p></div></div>
-                </div>
-                <div class="zone">
-                  <div class="zone-h">Projects</div>
-                  <div class="proj-tiles"><span class="proj-tile"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>shop-api release</span><span class="proj-tile"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>docs</span><span class="proj-tile"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>ops</span><span class="proj-tile"><svg class="folder" aria-hidden="true"><use href="#folder"/></svg>Default Project</span></div>
-                </div>
-                <div class="toast" data-at="0.55" data-until="0.75"><svg class="tick" aria-hidden="true"><use href="#check"/></svg>Approved: Ship shop-api v2.1</div>
-              </section>
-
-            </div>
-          </div>
-        </div>
+        <figure class="illustration">
+          <div class="lens" aria-hidden="true"><div class="workspace"></div></div>
+          <figcaption><span>Illustration · fictional example</span></figcaption>
+        </figure>
+      </div>
+      <nav class="rail wrap" aria-label="Tour steps">
+        <a href="#tour"><b>01</b><span>Overload</span></a>
+        <a href="#fishball"><b>02</b><span>Fishball</span></a>
+        <a href="#project"><b>03</b><span>Projects</span></a>
+        <a href="#milestones"><b>04</b><span>Milestones</span></a>
+        <a href="#board"><b>05</b><span>Board</span></a>
+        <a href="#tasks"><b>06</b><span>Tasks</span></a>
+        <a href="#question"><b>07</b><span>Cards</span></a>
+        <a href="#plugins"><b>08</b><span>Plugins</span></a>
+      </nav>
+    </div>
+  </div>
+  <section class="wrap setup" id="install" data-success="Copied" data-manual="Text selected. Copy it manually.">
+    <div>
+      <h2>Install Fishball</h2>
+      <p>Requires DSH 0.3.0-rc.2 or later in the 0.3.0 series and Node.js 24.9+.</p>
+      <div class="links">
+        <a href="https://github.com/Arrosam/dsh-fishball#readme">Installation guide<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://www.npmjs.com/package/dsh-fishball-bundle">npm package<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/Arrosam/dsh-fishball">Fishball is open source under the MIT License · Source</a>
       </div>
     </div>
+    <ol>
+      <li>
+        <h3>Choose one way to install</h3>
+          <h4>In DSH</h4>
+          <p>Open Plugins → Add plugin, choose “Install a third-party plugin”, then enter the package name.</p>
+          <div class="snippet">
+            <code id="package">dsh-fishball-bundle</code>
+            <button hidden data-copy="package" aria-label="Copy package name"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>Copy</span></button>
+          </div>
+          <div role="status"></div>
+          <h4>In a terminal</h4>
+          <p>Quit DSH first. Replace <code>web</code> with your DSH profile name, then run the command.</p>
+          <div class="snippet">
+            <code id="command">dsh plugin --profile web add dsh-fishball-bundle</code>
+            <button hidden data-copy="command" aria-label="Copy command"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>Copy</span></button>
+          </div>
+          <div role="status"></div>
+      </li>
+      <li><h3>Open Fishball and choose a model</h3><p>Start DSH and select Fishball in the sidebar. Setup can sync eligible API key providers. Fishball uses its own DSH instance’s current default model.</p></li>
+      <li><h3>Get to work</h3><p>Give Fishball a project goal and explain what counts as done, or choose “Hand over to Fishball” from an eligible session’s menu.</p></li>
+    </ol>
   </section>
-
-  <section id="install" class="sec">
+  <section id="safety">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>Install in three steps</h2>
-        <p>Fishball ships as one bundle. It adds the connector and starts Fishball's private child DSH for you.</p>
-      </div>
-      <ol class="steps">
-        <li><h3>Add the bundle</h3><p>Quit DSH, then add the bundle from your terminal, or from <b>Plugins → Add plugin</b> in DSH. Replace <code>web</code> with your profile name.</p><div class="cmd"><span class="prompt">$</span><code id="cmd-install">dsh plugin --profile web add <span class="arg">dsh-fishball-bundle</span></code><button class="copy-btn" type="button" data-copy="cmd-install"><span class="copy-idle">Copy</span><span class="copy-done" aria-hidden="true">Copied</span><span class="visually-hidden" aria-live="polite" data-copy-status></span></button></div></li>
-        <li><h3>Open Fishball</h3><p>Start DSH and click <b>Fishball</b> in the sidebar.</p></li>
-        <li><h3>Hand over a session</h3><p>Pick Fishball's model in the first-run wizard, then choose <b>Hand over to Fishball</b> in a session's menu. <b>Take back</b> whenever you want.</p></li>
-      </ol>
-      <p class="req">Requires DSH <code>0.3.0-rc.2</code> through the 0.3.0 line, and Node.js <code>24.9+</code>.</p>
-    </div>
-  </section>
-
-  <section id="safety" class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Local first, scoped by design</h2>
-        <p>What Fishball can touch, and what it can't.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card"><h3>Local first</h3><p>Fishball runs in a private child DSH on your own machine. Your data stays there unless you connect a remote target.</p></div>
-        <div class="card"><h3>No direct file edits</h3><p>Fishball reads and passes on information. Its only writes are its own private Skills.</p></div>
-        <div class="card"><h3>Scoped access</h3><p>An agent reaches only the sessions it started or that you handed over, and you can take a session back at any time.</p></div>
-        <div class="card"><h3>Secure transport</h3><p>Plain HTTP is accepted only on loopback addresses, and each access token is shown once.</p></div>
-      </div>
-      <div class="actions" style="margin-top:2rem">
-        <a class="btn btn-solid" href="https://github.com/Arrosam/dsh-fishball#readme" target="_blank" rel="noopener">Read the full README<svg aria-hidden="true"><use href="#ext"/></svg></a>
-        <a class="btn btn-ghost" href="https://www.npmjs.com/package/dsh-fishball-bundle" target="_blank" rel="noopener">npm package<svg aria-hidden="true"><use href="#ext"/></svg></a>
+      <h2>Data &amp; access</h2>
+      <div class="grid">
+        <div>
+          <svg class="icon cloud" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1-.2-10A6 6 0 0 1 18 10a4 4 0 1 1 0 8M12 21V11m-3 3 3-3 3 3"/></svg>
+          <h3>Where does data go?</h3>
+          <p>The bundle runs Fishball in a separate local DSH instance with its own plugins. Your model provider and any remote DSH you connect to may receive data.</p>
+        </div>
+        <div>
+          <svg class="icon file" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21H4V3h10l5 5v2m-6-7v6h6m-6 9 7-7 2 2-7 7-3 1z"/></svg>
+          <h3>Who can edit files?</h3>
+          <p>Main and project sessions are read-only by default. Optional task sessions can write to their own workspaces. Assigned work sessions use their own permissions.</p>
+        </div>
+        <div>
+          <svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5zM8 12l3 3 5-6"/></svg>
+          <h3>Which sessions can Fishball manage?</h3>
+          <p>Only sessions it starts or you hand over. By default, you must explicitly approve high-risk requests on a card. Each approval covers that request once.</p>
+        </div>
       </div>
     </div>
   </section>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <span>DSH-Fishball · MIT licensed. Open source works at <a href="../../en/">areel.org</a></span>
-    <a href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">github.com/Arrosam/dsh-fishball</a>
-  </div>
+<footer class="wrap">
+  <span>DSH-Fishball · <a href="https://github.com/Arrosam/dsh-fishball/blob/main/LICENSE">open source under the MIT License</a></span>
+  <a href="https://www.areel.org/en/">areel.org<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://github.com/Arrosam/dsh-fishball">GitHub<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="#top">Back to top<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
 </footer>
 </body>
 </html>
