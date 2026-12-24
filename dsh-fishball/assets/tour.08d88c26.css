@@ -1,0 +1,216 @@
+:root { --poster: #f9d8e4; --bar: 76px; --pick: #fbe3ee; --deep: #382037; }
+[data-theme="dark"] { --poster: #382037; --pick: #562842; --deep: #12070f; }
+html { scroll-padding-top: var(--bar); overflow-anchor: none; }
+header.wrap { position: fixed; top: 0; inset-inline: 0; z-index: 5; height: var(--bar); padding: 0; border: none; }
+header::before { content: ""; position: absolute; inset: 0 -50vw; background: var(--page); z-index: -1; }
+/* Keep the water visible between controls, including at the viewport edge. */
+.pinned header.opening::before { content: none; }
+.pinned header.opening > * {
+  background: var(--control-paper);
+  border-radius: var(--control);
+  box-shadow: 0 0 0 5px var(--control-paper);
+}
+.skip:focus { position: fixed; z-index: 6; background: var(--page); }
+/* The still painting, written by _tools/painting.mjs. With scripts and motion, the same shapes are drawn on the canvas. */
+.welcome { min-height: 90svh; display: grid; align-content: end; justify-items: start; gap: 12px; padding: 0 8.3% 11svh; background: var(--poster) var(--painting) center / cover no-repeat; }
+.welcome p { color: var(--ink); font-size: clamp(16px, 2.6vmin, 26px); font-weight: 650; line-height: 1.3; }
+.welcome h1 em { color: var(--spot); }
+.welcome :is(h1,p) { font-family: system-ui, sans-serif; }
+.welcome h1 { font-size: min(9.4vw, 14.5svh); font-weight: 800; line-height: 1.09; letter-spacing: -.042em; margin-left: -.035em; }
+.welcome h1:lang(en) { font-size: min(4.6vw, 10svh); line-height: 1.09; letter-spacing: -.042em; }
+:root { --painting: url(welcome-desk-light.2b377d32.svg); }
+[data-theme="dark"] { --painting: url(welcome-desk-dark.b55c6adf.svg); }
+@media (min-aspect-ratio: 9/5) { :root { --painting: url(welcome-wide-light.f12c3098.svg); } [data-theme="dark"] { --painting: url(welcome-wide-dark.b479bf23.svg); } }
+@media (max-width: 699px), (max-aspect-ratio: 4/5) {
+  :root { --painting: url(welcome-phone-light.90573648.svg); } [data-theme="dark"] { --painting: url(welcome-phone-dark.d42b36c2.svg); }
+  .welcome { padding: 0 5.8% 8svh; }
+  .welcome h1 { font-size: min(18vw, 10svh); }
+  .welcome h1:lang(en) { font-size: min(14vw, 5.4svh); max-width: 5.6em; }
+}
+/* Without scripts the system decides. Same values as the dark rules above and at the top of this file. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --poster: #382037; --pick: #562842; --deep: #12070f; --painting: url(welcome-desk-dark.b55c6adf.svg); }
+  @media (min-aspect-ratio: 9/5) { :root:not([data-theme]) { --painting: url(welcome-wide-dark.b479bf23.svg); } }
+  @media (max-width: 699px), (max-aspect-ratio: 4/5) { :root:not([data-theme]) { --painting: url(welcome-phone-dark.d42b36c2.svg); } }
+}
+/* Without the pinned tour the header still lets the painting through until the page moves on. */
+@supports (animation-timeline: scroll()) {
+  html:not(.pinned) header::before { animation: arrive linear both; animation-timeline: scroll(); animation-range: 45svh 80svh; }
+  html:not(.pinned) header > * { border-radius: var(--control); animation: settle linear both; animation-timeline: scroll(); animation-range: 45svh 80svh; }
+}
+@keyframes arrive { from { opacity: 0; } }
+@keyframes settle { from { background: var(--poster); box-shadow: 0 0 0 5px var(--poster); } }
+html:not(.pinned) .cue { justify-content: flex-start; width: 100%; padding-inline: 8.3%; height: 10svh; background: var(--poster); }
+@media (max-width: 699px), (max-aspect-ratio: 4/5) { html:not(.pinned) .cue { padding-inline: 5.8%; } }
+.cue:not([hidden]) { display: flex; margin: auto; font-size: .94rem; font-weight: 600; }
+canvas, .rail, .lens { display: none; }
+.narrative article { padding: 42px 0; max-width: 680px; }
+.narrative small, .rail [aria-current] { color: var(--accent); font-weight: 700; }
+.narrative h2 { font-size: clamp(30px, 3.2vw, 55px); margin: 14px 0 20px; text-wrap: balance; }
+.narrative p { font-size: clamp(1rem,1.25vw,1.35rem); line-height: 1.7; }
+.story { border-bottom: 1px solid var(--line); }
+/* The extra pixel is the story's own border: without it the last step pushes the pinned stage up by one. */
+.pinned .story { height: calc(100dvh + var(--run) + 1px); }
+.pinned .stage { height: 100dvh; overflow: clip; position: sticky; top: 0; }
+.pinned .welcome { position: absolute; clip-path: inset(50%); background: none; }
+.pinned canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.pinned canvas[hidden] { visibility: hidden; }
+.pinned .cue { position: absolute; bottom: 5.5%; left: 8.3%; z-index: 3; margin: 0; width: fit-content; }
+@media (max-width: 699px), (max-aspect-ratio: 4/5) { .pinned .cue { left: 5.8%; bottom: 4%; } }
+.pinned .tourbody { display: grid; grid-template-columns: 24% 73%; gap: 3%; align-items: center; position: absolute; inset: var(--bar) 0 88px; }
+.pinned .narrative article { display: none; padding: 0; }
+.pinned .narrative .selected { display: block; }
+.pinned .tourbody:has(#fishball.selected) .lens { aspect-ratio: 1560/862; width: 100%; max-height: calc(100% - 36px); margin: auto; }
+.pinned .narrative h2 { font-size: clamp(28px, 2.65vw, 40px); }
+.pinned .tourbody:has(#fishball.selected) .illustration { max-height: calc(53vw + 36px); align-self: center; }
+.pinned .illustration { margin: 0; }
+.illustration { position: relative; min-width: 0; }
+.pinned .illustration { height: min(100%, 42vw, 740px); }
+.illustration figcaption { margin-top: 12px; text-align: center; font-size: var(--caption); color: var(--text); }
+.lens { position: absolute; inset: 0 0 36px; border-radius: var(--curve); overflow: hidden; overflow: clip; box-shadow: 0 12px 36px #56143414; background: var(--surface); border: var(--hair); }
+.pinned .lens { display: block; }
+.pinned figcaption { position: absolute; inset: auto 0 0; }
+.lens .workspace { position: absolute; transform-origin: 0 0; }
+.lens .workspace.playing { will-change: transform; }
+.lens .departing { z-index: 3; pointer-events: none; }
+.lens .indicator { position: absolute; width: 30px; height: 34px; z-index: 5; pointer-events: none; transform-origin: top left; }
+.indicator svg { fill: var(--spot); stroke: white; stroke-width: 2px; stroke-linejoin: round; filter: drop-shadow(0 2px 3px #49112b55); }
+.indicator::before { content: ""; position: absolute; inset: -14px auto auto -14px; width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 2px var(--spot); background: #ec0a6e33; }
+.indicator.tap svg { display: none; }
+.indicator.tap::before { background: #ec0a6e80; border: 2px solid white; }
+.pinned .rail { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); position: absolute; inset: auto 0 2.5%; --gap: 12px; gap: var(--gap); }
+.rail a { justify-content: flex-start; border-top: var(--hair); font-weight: 600; }
+/* One mark for the whole bar, so that it can travel. */
+.rail::after { content: ""; position: absolute; top: 0; left: 0; height: 2px; width: calc((100% - 7 * var(--gap)) / 8); background: var(--accent); translate: calc(var(--at, 0) * (100% + var(--gap))); }
+[aria-busy] .rail::after { transition: translate .44s cubic-bezier(.4,0,.2,1); }
+[aria-busy] .rail a { transition: color .3s; }
+.rail b { font: 500 .9em var(--mono); }
+.rail a:hover { color: var(--accent); }
+
+/* Full-bleed closing tide. Only the lens and its caption use the old grid. */
+.catalog .lens, .pinned .illustration:not(.catalog) .ecosystem { visibility:hidden }
+.pinned .catalog figcaption, html:not(.pinned) figcaption { display:none }
+.pinned .tourbody:has(.catalog) .narrative { position:static }
+.pinned #plugins small { display:none }
+.plugin-note { margin:10px auto 0; font-size:13px; line-height:1.55; color:var(--text) }
+.plugin-actions { display:flex; gap:18px; align-items:center; justify-content:center; margin:6px auto; font-size:13px }
+.plugin-actions button { min-height:34px; padding:4px 13px; background:var(--page); color:inherit; border:var(--hair); border-radius:30px; cursor:pointer; }
+.plugin-actions a { text-decoration:underline; text-underline-offset:4px }
+.ecosystem { position:relative; isolation:isolate; height:620px; overflow:hidden; background:radial-gradient(ellipse at center,var(--poster),var(--page) 86%); }
+.pinned .ecosystem { position:absolute; inset:0; height:auto; pointer-events:none; }
+.pinned .ecosystem:not(.show) { visibility:hidden; }
+.ecosystem::before { content:""; position:absolute; inset:0; background:url(tide.a8a1d0b6.svg) center / cover; opacity:.32; z-index:-2; }
+.hub, .ripple, .drifter { position:absolute; left:50%; top:50%; translate:-50% -50% }
+.hub { width:clamp(108px,17vh,196px); z-index:1; }
+.ripple { width:min(58vw,84vh); aspect-ratio:1; border:1px solid color-mix(in srgb,var(--spot) 19%,transparent); border-radius:50%; z-index:-1; }
+.ripple + .ripple { width:min(86vw,132vh); opacity:.7 }
+.ripple + .ripple + .ripple { width:min(113vw,176vh); opacity:.45 }
+.drifter { display:grid; justify-items:center; width:144px; gap:6px; text-align:center; }
+.drifter img { width:var(--diameter,62px); height:var(--diameter,62px); padding:8px; background:white; border-radius:30%; object-fit:contain; box-shadow:0 6px 18px #39062918; }
+.drifter span { font-weight:600; font-size:14px; line-height:1.2; overflow-wrap:anywhere; }
+.pinned .stage:has(.catalog) .rail { z-index:4; }
+@media(max-height:760px) and (min-width:901px) {
+  .hub { top:45%; width:108px }
+}
+@media(max-width:900px) {
+  .plugin-note, .plugin-actions { font-size:12px; margin-top:4px }
+  .drifter { width:100px; gap:3px }
+  .drifter img { padding:5px }
+  .drifter span { font-size:11px }
+  .pinned .hub { width:88px; top:36% }
+  .pinned .ripple { top:36% }
+  .ecosystem { height:540px }
+}
+html:not(.pinned) .ecosystem { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); height:auto; gap:32px 4px; padding:36px 0; }
+html:not(.pinned) .hub { position:static; translate:none; grid-column:1/-1; justify-self:center; }
+html:not(.pinned) .drifter { position:static; translate:none; width:100%; transform:none!important; opacity:1!important; }
+@media(max-width:700px) { html:not(.pinned) .ecosystem { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+.pinned { scrollbar-width: none; }
+.pinned::-webkit-scrollbar { display: none; }
+.page-track { display: none; }
+.pinned .page-track { display: block; position: fixed; z-index: 8; inset: 0 0 0 auto; width: 14px; touch-action: none; user-select: none; }
+.page-track::before { content: ""; display: block; margin-inline: auto; background: var(--ink); opacity: .36; width: 6px; height: var(--thumb); transform: translateY(var(--pos)); border-radius: 8px; }
+.page-track:hover::before { opacity: .68; }
+/* On a touch screen it only shows the position: a thumb at the edge is scrolling the page. */
+@media (pointer: coarse) { .pinned .page-track { pointer-events: none; } }
+@media (max-width: 900px) {
+  :root { --bar: 62px; }
+  .pinned .tourbody { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); gap: 20px; padding-top: 4vh; }
+  .narrative h2 { margin: 6px 0; font-size: clamp(1.65rem,6vw,2.1rem); }
+  .narrative p { line-height: 1.5; }
+  .pinned .illustration { height: 100%; }
+  .pinned .rail { --gap: 4px; font-size: .8rem; }
+  .rail a { flex-direction: column; padding-top: 6px; gap: 2px; }
+  html:lang(en) .rail a:not([aria-current]) span { display: none; }
+  html:lang(en) .rail a span { font-size: .63rem; }
+  header.wrap { gap: 12px; flex-wrap: nowrap; font-size: .88rem; }
+  .brand { font-size: .95rem; gap: 6px; }
+  .brand img { width: 28px; height: 28px; }
+  header nav { gap: 14px; }
+  .options { gap: 6px; }
+  #theme { width: 36px; border: 0; }
+}
+@media (max-width: 389px) {
+  header.wrap { width: calc(100% - 24px); gap: 10px; font-size: .8rem; }
+  header .brand { font-size: .8rem; gap: 4px; }
+  header nav, header .options { flex-wrap: nowrap; gap: 6px; }
+  header .lang { min-width: 0; gap: 3px; }
+}
+/* Keep phrases intact. Phone titles can share a line when both phrases fit. */
+.narrative h2 span { display:inline-block; white-space:nowrap; }
+.narrative h2 { overflow-wrap:normal; }
+@media (min-width:901px) {
+  .pinned .narrative h2 span { display:block; }
+  .pinned .narrative h2:lang(en), .pinned #fishball h2 { font-size:min(2.26vw,32px); }
+}
+@media (max-width:900px) {
+  .narrative h2 { text-wrap:balance; }
+}
+:is(#tangle,#extend):lang(zh) h2 span, #fishball h2 span { display:block; }
+/* Footnotes belong to the description above them; the asterisk is spelled out for screen readers. */
+.narrative .footnote, .pinned .narrative .footnote { margin-top:12px; font-size:12.5px; line-height:1.5; color:color-mix(in srgb,var(--text) 84%,var(--page)); }
+/* An asterisk never starts a line of its own. */
+.starred { white-space:nowrap; }
+.heard { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width:900px) { .pinned .tourbody:not(:has(.catalog)) { padding-top:1vh; gap:10px; } .pinned .narrative h2 { font-size:24px; } .pinned .narrative p { font-size:15px; line-height:1.4; } }
+/* Nothing shows through the painting, so do not draw what is behind it. */
+.pinned .story[data-scene=welcome]:not([aria-busy]) :is(.narrative,.workspace,figcaption):not(.rehearsal *) { visibility:hidden; }
+/* One step of 255: the faintest that browsers still bother to draw. Nobody can see it. See rehearsal.js. */
+.pinned .rehearsal { visibility:visible; opacity:.004; pointer-events:none; }
+.pinned .narrative .rehearsal { display:block; }
+.lens.closing { visibility:visible; z-index:2; }
+/* While the picture of the window is being bent, it stands in for the window, its text and its caption. */
+.bent :is(.lens,[data-step=cards],figcaption) { visibility:hidden; }
+.pinned .crossing :is(#plugins,[data-step=cards],figcaption) { display:block; pointer-events:none }
+.pinned .crossing .illustration { align-self:center; }
+.pinned .crossing .tourbody { padding-top:0 }
+.pinned .stage:has(.catalog) { overflow-anchor:none }
+.drifter { width:132px; }
+@media(max-width:900px) { .drifter { width:min(93px,26vw) } .pinned .crossing .tourbody { padding-top:1vh; gap:10px } }
+html:not(.pinned) .stage { display:flex; flex-direction:column; }
+html:not(.pinned) .ecosystem { order:1; }
+/* A clear centre for the message, with the tunnel continuing behind the chrome. */
+.pinned .ecosystem :is(.ripple,.drifter) { display:none }
+.pinned .ecosystem canvas { z-index:0 }
+.pinned .ecosystem .hub { width:clamp(76px,11vh,126px); top:50% }
+.pinned:has(.ecosystem.show) header::before, .pinned .veiled::before { background:linear-gradient(var(--page),transparent) transparent; opacity:.68; transition:background-color .25s,opacity .25s }
+/* Past the tour the header is solid again, or the step bar would show through it. */
+.pinned.below:has(.ecosystem.show) header::before { background-color:var(--page); opacity:1 }
+.pinned #plugins { position:absolute; z-index:3; top:calc(50% + 70px); left:50%; translate:-50% 0; width:min(390px,36vw); text-align:center; }
+.pinned #plugins h2 { font-size:clamp(22px,1.9vw,32px); margin:0 0 5px; }
+.pinned #plugins p { font-size:15px; line-height:1.38; }
+.pinned #plugins .plugin-note { margin-top:5px; font-size:12px; line-height:1.3 }
+.pinned #plugins .plugin-actions { margin:5px auto 0; }
+.pinned #plugins { text-shadow:0 0 6px var(--page); }
+@media(max-width:900px), (max-height:780px) {
+  .pinned .ecosystem .hub { top:38%; width:80px }
+  .pinned #plugins { top:calc(38vh - var(--bar) + 48px); width:min(320px,85vw); }
+  .pinned #plugins p { font-size:14px; }
+  .pinned #plugins h2 { font-size:22px; }
+}
+@media(max-width:900px) {
+  .rail a { white-space:nowrap; }
+  .rail a:first-child span { font-size:0 !important }
+  .rail a:first-child span::after { content:"忙碌"; font-size:12px }
+  html:lang(en) .rail a:first-child span::after { content:"Busy"; font-size:10px }
+}

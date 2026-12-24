@@ -1,0 +1,334 @@
+/* The camera owns the workspace transform. Child offsets are relative to the embedded viewport. */
+.workspace {
+  --bg: #fff; --layer: #fff; --rail: #f7f8fa; --fg: #1e2026; --dim: #676c76; --edge: #dde0e6; --soft: #eef0f4;
+  --ok: #22c55e; --violet: #7c3aed; --pink: #ec0a6e; --blue: #3867b5;
+  --wash: color-mix(in srgb,var(--pink) 11%,transparent); --motion: 0s;
+  position: relative; width: 1560px; height: 862px; overflow: hidden; isolation: isolate; pointer-events: none;
+  text-align: left; letter-spacing: normal; font: 14px/1.45 system-ui,"PingFang SC",sans-serif;
+  color: var(--fg); background: var(--bg); -webkit-text-size-adjust: none;
+  /* DSH's own token values (dsh-client-ui-theme), for the parts copied from its and Fishball's style sheets. */
+  --dsw-alias-bg-base: #fff; --dsw-specific-input-major: #fff; --dsw-specific-selector: #f9fafb; --dsw-alias-interactive-bg-hover-solid: #f1f3f5;
+  --dsw-alias-label-primary: #0f1115; --dsw-alias-label-secondary: #61666b; --dsw-alias-label-tertiary: #81858c; --dsw-alias-label-caption: #adb2b8;
+  --dsw-alias-border-l2: #0000001a; --dsw-alias-border-l3: #0000001f; --dsw-alias-border-l4: #00000029; --dsw-alias-bg-mask-1: #0000003d;
+  --dsw-alias-state-warn-primary: #f59e0b; --dsw-alias-state-error-primary: #ec1313; --dsw-alias-state-done-primary: #7c3aed; --dsw-alias-state-business-primary: #4176e6;
+  --blue-fill: #4176e6; --dsw-radius-sm: 8px;
+  --dsw-font-xxs-12: 12px/18px system-ui,"PingFang SC",sans-serif; --dsw-font-xs-13: 13px/20px system-ui,"PingFang SC",sans-serif;
+  --dsw-font-xs-strong-13: 500 13px/20px system-ui,"PingFang SC",sans-serif; --dsw-font-s-strong-14: 500 14px/22px system-ui,"PingFang SC",sans-serif;
+}
+:root[data-theme=dark] .workspace {
+  --bg: #191a1d; --layer: #242529; --rail: #141518; --fg: #eceef2; --dim: #abaeb8; --edge: #414248; --soft: #303136;
+  --ok: #22c55e; --violet: #a78bfa; --blue: #9ac0ff;
+  --dsw-alias-bg-base: #151517; --dsw-specific-input-major: #2c2c2e; --dsw-specific-selector: #353638; --dsw-alias-interactive-bg-hover-solid: #353638;
+  --dsw-alias-label-primary: #f9fafb; --dsw-alias-label-secondary: #cfd3d6; --dsw-alias-label-tertiary: #adb2b8; --dsw-alias-label-caption: #81858c;
+  --dsw-alias-border-l2: #ffffff1f; --dsw-alias-border-l3: #ffffff29; --dsw-alias-border-l4: #fff3; --dsw-alias-bg-mask-1: #00000080;
+  --dsw-alias-state-error-primary: #f25a5a; --dsw-alias-state-done-primary: #a78bfa; --dsw-alias-state-business-primary: #7aaaff; --blue-fill: #7aaaff;
+}
+@media (prefers-reduced-motion: no-preference) { .workspace.playing { --motion: .32s } }
+.workspace * { box-sizing: border-box }
+.workspace > * { position: absolute }
+.workspace :is(b,strong) { font-weight: 600 }
+.workspace small { font-size: 12px; color: var(--dim) }
+.workspace .w-icon { flex: none; width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none }
+.workspace .w-fish { width: 24px; height: 24px; flex: none }
+.workspace .w-row { display: flex; align-items: center; gap: 8px }
+.workspace .w-space { flex: 1 }
+.workspace .w-swap { display: grid }
+.workspace .w-swap > span { display: flex; align-items: center; gap: 8px; grid-area: 1/1; transition: opacity var(--motion) }
+.workspace .w-swap > :first-child { opacity: var(--first,0) }
+.workspace .w-swap > :last-child { opacity: var(--last,1) }
+
+/* DSH sidebar: targets above, project sessions and settings in the lower half. */
+.workspace .w-side { inset: 0 auto 0 0; width: 244px; background: var(--rail); border-right: 1px solid var(--edge); padding: 0 15px }
+.workspace .w-logo { height: 62px }
+.workspace .w-logo b { position: relative; font: 900 18px/1 Archivo,"Helvetica Neue",sans-serif; letter-spacing: -.5px }
+.workspace .w-logo small { position: absolute; right: -16px; bottom: -9px; font: 800 9px/11px system-ui; white-space: nowrap; letter-spacing: 0; padding: 0 4px; background: var(--fg); color: var(--bg); box-shadow: 0 0 0 1.5px var(--bg),2px 2px 0 1.5px var(--pink) }
+.workspace .w-target { padding: 8px; margin-top: 12px }
+.workspace .w-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok) }
+.workspace .w-settings { position: absolute; bottom: 18px; left: 22px }
+.workspace [data-focus=projects] { left: 8px; top: 360px; width: 228px; padding: 10px 4px; background: var(--rail) }
+.workspace [data-focus=projects] strong { display: block; color: var(--dim); font-size: 13px; padding: 0 9px 8px }
+.workspace .w-session { height: 38px; padding: 0 8px; font-size: 13px; border-radius: 9px; white-space: nowrap; transition: background var(--motion) }
+.workspace .w-seat { display: grid; place-items: center; width: 24px; height: 24px; flex: none; background: var(--tile); color: var(--tile-ink); border-radius: 25% }
+.workspace .w-seat .w-icon { width: 67%; height: 67%; stroke-width: 2 }
+/* A project's icon colour: the seed, tile and ink values of the taskboard's own palette. */
+[data-project=app] { --topic: #3974ed; --tile: #d8e7ff; --tile-ink: #2253b6 }
+[data-project=areel] { --topic: #d78017; --tile: #ffebca; --tile-ink: #924700 }
+[data-project=life] { --topic: #009579; --tile: #c9f2e6; --tile-ink: #006452 }
+[data-project=game] { --topic: #8756cb; --tile: #eddefd; --tile-ink: #7136af }
+:root[data-theme=dark] [data-project=app] { --tile: #1d375e; --tile-ink: #a7caff }
+:root[data-theme=dark] [data-project=areel] { --tile: #513519; --tile-ink: #ffce82 }
+:root[data-theme=dark] [data-project=life] { --tile: #123f38; --tile-ink: #7fe4c6 }
+:root[data-theme=dark] [data-project=game] { --tile: #412858; --tile-ink: #dcb3ff }
+/* Long names end in an ellipsis, as in the real tree. */
+.workspace .w-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.workspace .w-session small { flex: none; padding-left: 6px }
+.workspace .w-sub { position: relative; padding-left: 42px }
+.workspace .w-sub::before { content: ""; position: absolute; left: 19px; top: 0; width: 13px; height: 18px; border: solid var(--edge); border-width: 0 0 1px 1px; border-radius: 0 0 0 6px }
+.workspace .w-other { padding-left: 28px }
+.workspace:is([data-view=chat],[data-view=projects][data-acted=no]) { --first: 1; --last: 0 }
+
+.workspace .w-heading { left: 244px; top: 0; width: 600px; height: 48px; padding: 0 20px; gap: 16px; font-weight: 600 }
+.workspace [data-focus=chat] { left: 264px; top: 82px; width: 560px; min-height: 250px; padding: 10px; font-size: 14px; line-height: 20px }
+.workspace .w-prompt { margin-left: auto; max-width: 84%; width: fit-content; padding: 9px 14px; border-radius: 16px 5px 16px 16px; background: var(--soft) }
+.workspace .w-reply { display: flex; gap: 8px; margin-top: 10px; transition: opacity var(--motion),transform var(--motion) }
+.workspace .w-reply > div { background: var(--rail); padding: 8px 14px; border-radius: 5px 16px 16px }
+.workspace .w-lines { margin: 5px 0 }
+.workspace .w-line .w-icon { color: var(--dim); width: 15px }
+.workspace .w-meta { margin-top: 6px; color: var(--dim); font-size: 12px }
+.workspace[data-view=chat][data-acted=no] .w-reply { opacity: 0; transform: translateY(10px) }
+
+/* Task board tab, procedure screen and the current stage outline. */
+.workspace .w-tab { inset: 0 0 0 auto; width: 396px; padding: 8px 12px; align-items: flex-start; background: linear-gradient(var(--rail) 44px,var(--bg) 44px); border-left: 1px solid var(--edge) }
+.workspace .w-tab > svg { margin: 7px 0 0 5px }
+.workspace .w-active { background: var(--bg); height: 36px; border-radius: 8px 8px 0 0; padding: 0 12px; font-size: 13px }
+.workspace [data-focus=board] { --first: 0; --last: 1; left: 852px; top: 50px; width: 380px; padding: 10px 12px; font-size: 13px; line-height: 18px }
+.workspace .w-task { font-size: 15px; font-weight: 600 }
+.workspace .w-flow { font-size: 12px; color: var(--dim); margin: 12px 0 }
+.workspace .w-done { --tone: var(--ok) }
+.workspace .w-running { --tone: var(--pink) }
+.workspace .w-pending { --tone: var(--dim) }
+.workspace .w-review { --tone: var(--violet) }
+.workspace .w-stage { padding: 8px; border: 1px solid transparent; border-radius: 10px; transition: border-color var(--motion),box-shadow var(--motion) }
+.workspace .w-node { flex: 1; display: grid; gap: 5px; padding: 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--layer) }
+.workspace .w-split { border: 1px dashed var(--edge); background: var(--layer) }
+.workspace .w-split > b { font-size: 12px; color: var(--dim) }
+.workspace .w-pair { gap: 6px; margin-top: 6px }
+.workspace .w-worker { border-left: 1px solid var(--edge); padding-left: 10px; font-size: 12px; gap: 5px; color: var(--dim); transition: opacity var(--motion) }
+.workspace .w-worker svg { width: 14px }
+.workspace .w-arrow { justify-content: center; height: 20px; color: var(--dim) }
+.workspace .w-end { justify-content: center }
+.workspace[data-view=board][data-acted=no] [data-focus=board] { --first: 1; --last: 0 }
+.workspace[data-view=board][data-acted=no] .w-worker { opacity: 0 }
+.workspace[data-view=board][data-acted=no] .w-start,
+.workspace:not([data-view=board][data-acted=no]) .w-split { border: 1px solid var(--pink); box-shadow: 0 0 0 3px var(--wash) }
+
+/* InputBar.module.css: 28px panel, hairline drawn as elevation, 32px round buttons, a send button faded while empty. */
+.workspace .w-compose { display: grid; gap: 12px; margin-top: 8px; padding: 8px 8px; font-size: 14px; line-height: 24px; background: var(--dsw-specific-input-major); border-radius: 28px;
+  box-shadow: 0 0 0 .5px var(--dsw-alias-border-l2),0 4px 16px #00000008,0 0 24px #00000008 }
+.workspace .w-compose small { height: 36px; padding: 4px 8px 0 6px; font-size: 14px; color: var(--dsw-alias-label-caption); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.workspace .w-tools > :is(svg,span:last-child) { width: 32px; height: 32px; border-radius: 50% }
+.workspace .w-tools { padding-top: 4px }
+.workspace .w-tools > svg { padding: 8px; background: var(--dsw-specific-selector) }
+.workspace .w-tools span:last-child { display: grid; place-items: center; background: color-mix(in srgb,var(--blue-fill) 40%,var(--dsw-specific-input-major)); color: color-mix(in srgb,white 40%,var(--dsw-specific-input-major)) }
+/* The scrim never changes the measured geometry of the selected target. */
+.workspace::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--rail); opacity: 0; transition: opacity var(--motion) }
+.workspace[data-view]:not([data-view=overview])::after { opacity: .60 }
+.workspace[data-view=chat] [data-focus=chat],
+.workspace[data-view=projects] [data-focus=projects],
+.workspace[data-view=board] [data-focus=board],
+.workspace[data-view=milestones] [data-focus=projects] {
+  z-index: 2; background-color: var(--bg); border-radius: var(--curve); outline: 1.5px solid var(--accent); outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--wash),0 12px 34px #0001;
+}
+@media (max-width: 700px) {
+  .workspace:not([data-view=overview]) [data-focus=chat] { left: 370px; width: 332px; }
+  .workspace[data-view=chat] .w-line { flex-wrap: wrap; }
+  .workspace[data-view=chat] .w-reply > div { flex: 1; }
+  .workspace[data-view=board] [data-focus=board] { width: 346px; left: 872px; padding: 8px; }
+  .workspace[data-view=board] .w-worker { padding-left: 3px; }
+  .workspace[data-view=board] .w-stage { padding: 4px; }
+  .workspace[data-view=board] .w-node { padding: 5px; }
+}
+
+/* The host window around Fishball. Child content has its own coordinate space. */
+.workspace .w-inner { inset: 62px 0 0 320px; background: var(--bg); }
+.workspace .w-inner > * { position: absolute; }
+.workspace .dsh-nav { inset: 0 auto 0 0; width: 320px; padding: 12px; border-right: 1px solid var(--edge); background: var(--rail); font-size: 16px; }
+.workspace .w-mark { padding: 14px 6px 22px; }
+.workspace .w-mark img { width: 214px; mix-blend-mode: multiply; }
+[data-theme=dark] .workspace .w-mark img { filter: invert(1); mix-blend-mode: screen; }
+.workspace :is(.w-new,.w-open,.w-group,.w-source,.w-item) { padding: 9px; border-radius: 9px; }
+.workspace .w-group { margin-top: 14px; color: var(--dim); }
+.workspace .w-new { justify-content: center; background: var(--bg); border: 1px solid var(--edge); margin-bottom: 12px; }
+.workspace:not([data-view=session]) .w-open, .workspace[data-view=session] .w-source { background: var(--soft); }
+.workspace .w-hostbar { inset: 0 0 auto 320px; height: 62px; padding: 0 26px; border-bottom: 1px solid var(--edge); font-size: 16px; }
+.workspace .w-hostbar small { display: flex; align-items: center; gap: 8px; padding: 3px 10px; color: var(--blue); background: var(--soft); border-radius: 20px; }
+.workspace .w-usage { bottom: 4px; left: 244px; width: 600px; justify-content: center; font-size: 12px; color: var(--dim); }
+.workspace [data-focus=session] { inset: 0 auto auto 320px; width: 670px; height: 434px; background: var(--bg); z-index: 3; visibility: hidden; }
+.workspace[data-view=session] [data-focus=session] { visibility: visible; }
+.workspace[data-view=session] .w-inner { visibility: hidden; }
+.workspace[data-view=session] .dsh-nav { z-index: 2; }
+.workspace .w-sessionbar { padding: 14px; border-bottom: 1px solid var(--edge); font-weight: 600; }
+.workspace .w-sheet-body { padding: 20px; }
+.workspace .w-answer { margin: 18px 0; }
+.workspace[data-view=projects] .w-inner { z-index: 2; }
+.workspace[data-view=projects] :is([data-focus=chat],[data-focus=board]) { transition: transform var(--motion), opacity var(--motion); }
+.workspace[data-view=projects][data-acted=no] :is([data-focus=chat],[data-focus=board]) { transform: translateX(60px); opacity: .08; }
+@media (max-width: 700px) {
+  .workspace [data-focus=session] { width: 334px; height: 476px; }
+  .workspace .w-sessionbar { font-size: 12px; padding: 10px; }
+  .workspace[data-view=projects] .w-inner { width: 340px; height: 478px; }
+  .workspace[data-view=projects] [data-focus=projects] { top: 4px; width: 322px; }
+  .workspace[data-view=projects] [data-focus=chat] { top: 215px; left: 0; width: 334px; font-size: 12px; line-height: 16px; }
+  .workspace[data-view=projects] .w-reply { display: none; }
+  .workspace[data-view=projects] [data-focus=board] { left: 0; top: 306px; width: 330px; }
+  .workspace[data-view=projects] :is(.w-side,.w-heading,.w-tabs,.w-tab,.w-sheet,.w-usage,.w-compose,.w-start,.w-arrow,.w-end,.w-flow),
+  .workspace[data-view=projects] [data-focus=board] > .w-node { display: none; }
+}
+.workspace .first-chat,.workspace[data-view=chat] [data-focus=chat] > :not(.first-chat) { display:none }
+.workspace[data-view=overview] .first-chat { display:block; }
+.workspace[data-view=overview] [data-focus=chat] > :not(.first-chat),.workspace[data-view=overview] .first-chat .w-reply { display:none }
+.workspace:is([data-view=overview],[data-view=chat][data-acted=no]) .w-source { display:none }
+.workspace[data-view=overview] .w-source ~ .w-item { visibility:visible }
+.workspace[data-view=overview] .first-chat .w-reply { display:flex }
+.workspace:is([data-view=archive],[data-view=board],[data-view=models],[data-view=work],[data-view=cards]) .w-sub { display:none }
+.workspace[data-view=session] { background:var(--bg) }
+.workspace[data-view=session]::after { display:none }
+.workspace [data-focus=session]::after { content:""; position:absolute; top:100%; left:0; width:100%; height:862px; background:var(--bg) }
+.workspace .outcome { transition:opacity var(--motion) }
+.workspace[data-acted=no] .outcome { opacity:0 }
+
+/* Board Home and project and task details share the existing right pane. */
+.workspace :is([data-focus=archive],[data-focus=finish],[data-focus=models]) { left:852px; top:50px; width:380px; padding:10px; font-size:14px; }
+.workspace[data-view=milestones] .w-sub { background:var(--wash) }
+.workspace:is([data-view=milestones],[data-view=finish],[data-view=archive],[data-view=models],[data-view=work],[data-view=cards])::after { display:none }
+.workspace:is([data-view=milestones],[data-view=finish],[data-view=archive],[data-view=models],[data-view=work],[data-view=cards]) [data-focus=board] { display:none }
+.workspace:is([data-view=work],[data-view=cards]) [data-focus=chat] { display:none }
+.workspace:not([data-view=models]) [data-focus=models] { display:none }
+.workspace:not([data-view=archive]) [data-focus=archive] { display:none }
+.workspace:not([data-view=finish]) [data-focus=finish] { display:none }
+.workspace:not([data-view=cards]) [data-focus=cards] { display:none }
+.workspace:not([data-view=work]) [data-focus=work] { display:none }
+.workspace:not([data-view=tangle]) [data-focus=tangle] { display:none }
+.workspace :is([data-focus=work],[data-focus=cards]) { left:260px; width:568px; padding:12px; font-size:15px; }
+.workspace [data-focus=work] { top:80px; }
+.workspace [data-focus=work] .w-prompt { margin-top:12px }
+.workspace [data-focus=cards] { bottom:24px; }
+
+/* Abstract opening only: keep the storm outside the product UI. */
+.workspace:is([data-view=problem],[data-view=tangle],[data-view=extend]) { background:var(--poster) url(tide.a8a1d0b6.svg) center / cover }
+.workspace:is([data-view=problem],[data-view=tangle],[data-view=extend]) > :not([data-focus=problem],[data-focus=tangle],[data-focus=extend]),.workspace:is([data-view=problem],[data-view=tangle],[data-view=extend])::after { display:none }
+.workspace [data-focus=problem] { left:440px; top:180px; width:680px; height:500px; }
+.workspace:not(:is([data-view=problem],[data-view=tangle],[data-view=extend])) [data-focus=problem] { display:none }
+.rush { position:absolute; width:43%; min-height:97px; padding:14px; background:var(--layer); border:1px solid var(--edge); border-radius:13px; box-shadow:0 7px 18px #39112b24; transform:rotate(var(--tilt)); font-size:17px; }
+.rush .w-meta { margin:0 0 8px; font-size:14px; color:var(--accent); }
+.rush:nth-child(3n) .w-dot { background:var(--spot) }
+.workspace [data-focus=tangle] { left:542px; top:224px; width:476px; padding:18px; background:var(--layer); box-shadow:0 15px 50px #39112b40; border-radius:18px; font-size:17px; }
+.workspace[data-view=tangle] .rush { opacity:.35 }
+.workspace[data-view=extend] .rush { opacity:.16 }
+.workspace:not([data-view=extend]) [data-focus=extend] { display:none }
+@media(max-width:700px) {
+  .workspace [data-focus=problem] { width:344px; height:450px; left:608px }
+  .rush { width:54%; font-size:13px; padding:10px; }
+  .rush .w-meta { font-size:11px }
+  .workspace :is([data-focus=archive],[data-focus=finish],[data-focus=models]) { width:332px; }
+  .workspace :is([data-focus=work],[data-focus=cards]) { width:332px; font-size:14px; padding:6px; }
+  .workspace .w-deck { margin-top:128px; }
+}
+.workspace[data-view=chat] .first-chat { display:block }
+.workspace[data-view=milestones] .w-sub { background:var(--wash) }
+.workspace[data-view=cards][data-acted=no] [data-focus=cards] .w-reply { opacity:0; transform:translateY(10px) }
+.workspace:not([data-view=overview]) .w-inner > .w-compose { display:none }
+.workspace .w-inner > .w-compose { left:264px; width:560px; bottom:28px }
+/* The session header, not the underlying host toolbar, owns the entire rule. */
+.workspace[data-view=session] .w-hostbar { visibility:hidden }
+.workspace [data-focus=tangle] { top:130px; border-radius:8px; font-size:16px }
+.workspace [data-focus=tangle] .w-sessionbar { padding:4px 0 10px; color:var(--dim) }
+.workspace .guest-agent { width:22px; height:22px; flex:none; color:var(--dim) }
+/* The open deck covers the conversation. Its frame reaches 6px past the composer on every side (LAYOUT.underFrame),
+   and DSH's composer stack leaves 6px between the deck and the composer. */
+.workspace .fb-deck-back[hidden] { display:none; }
+.workspace .w-deck { margin-top:14px; font:var(--dsw-font-xs-13); color:var(--dsw-alias-label-primary); }
+.workspace .w-deck .fb-deck-stack { width:calc(100% + 12px); margin-left:-6px; }
+.workspace .w-deck .fb-deck-answer { border-radius:0; }
+.workspace .w-deck .w-compose { margin:6px 5px 5px; }
+
+/* Checked against fishball-page/client.js, client.strip.js, the taskboard's client.style.js and DSH's conversation header. */
+.workspace { --live: #4176e6; --live-bg: #2631481a; --on: #196b3a }
+:root[data-theme=dark] .workspace { --live: #7aaaff; --live-bg: #ffffff24; --on: #8ee0ad }
+.workspace :is(.w-main,.w-show) small { color: inherit }
+.workspace:not(:is([data-view=chat],[data-view=cards],[data-view=projects][data-acted=no])) .w-show,
+.workspace:is([data-view=chat],[data-view=cards],[data-view=projects][data-acted=no]) .w-main { background: var(--live-bg); color: var(--live); font-weight: 600 }
+.workspace .w-show { position: relative; padding-left: 28px }
+.workspace .w-twist { position: absolute; left: 14px; top: 14px; width: 10px; height: 10px; fill: var(--dim) }
+.workspace:is([data-view=archive],[data-view=board],[data-view=models],[data-view=work],[data-view=cards]) .w-twist.open, .workspace:not(:is([data-view=archive],[data-view=board],[data-view=models],[data-view=work],[data-view=cards])) .w-twist:not(.open) { display: none }
+.workspace .w-target .w-icon { width: 14px; color: var(--dim) }
+.workspace .w-target small { background: color-mix(in srgb,var(--ok) 12%,transparent); color: var(--on); border-radius: 20px; font: 500 11px/17px system-ui; padding: 1px 8px; box-shadow: inset 0 0 0 1px var(--on) }
+.workspace .w-badge { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border: 1px solid color-mix(in srgb,var(--tone) 45%,var(--edge)); border-radius: 4px; font: 400 12px/17px system-ui; color: var(--dim) }
+.workspace .w-badge svg { width: 12px; color: var(--tone) }
+.workspace .w-node > .w-badge { justify-self: start }
+.workspace :is(.w-pill,.w-flow > .w-badge,.w-end > .w-badge) { --tone: var(--dim); display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px; border: 0; border-radius: 20px; font: 400 12px/20px system-ui; color: var(--dim); background: color-mix(in srgb,var(--tone) 14%,transparent) }
+.workspace :is(.w-pill,.w-flow > .w-badge,.w-end > .w-badge)::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tone) }
+.workspace .w-pill.w-done { --tone: var(--ok) }
+.workspace .w-flow > .w-badge { --tone: var(--pink) }
+.workspace .w-end > .w-badge { --tone: var(--violet) }
+.workspace .w-task { white-space: nowrap; gap: 6px }
+.workspace .w-task i { font-style: normal; font-weight: 400; color: var(--dim) }
+.workspace .w-task > span:last-child { overflow: hidden; text-overflow: ellipsis }
+.workspace .w-task > span:not(:last-child,.w-home,.w-space) { font-weight: 400; color: var(--dim) }
+.workspace .w-task .w-fish { width: 20px; height: 20px }
+.workspace .w-home { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--pink); color: white }
+.workspace .w-home .w-fish path:last-child { fill: white }
+.workspace .w-archive { height: 28px; padding: 0 10px; border-radius: 8px; font: 400 12px/28px system-ui; white-space: nowrap; background: var(--dsw-alias-label-primary); color: var(--dsw-alias-bg-base) }
+.workspace .w-project .w-seat { width: 36px; height: 36px; border-radius: 50% }
+.workspace .w-finished { margin-top: 10px; border: 1px solid color-mix(in srgb,var(--ok) 55%,transparent); border-radius: 8px }
+.workspace .w-check { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ok); color: white }
+.workspace .w-check svg { width: 12px; stroke-width: 3 }
+.workspace .w-report { width: 100%; margin-top: 6px }
+.workspace .w-report b { display: block; font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 2px }
+.workspace .w-tabs { gap: 32px; padding-left: 22px; border-bottom: 1px solid var(--edge); font-size: 13px; color: var(--dim) }
+.workspace .w-tabs b { color: var(--live); font-weight: 500; border-bottom: 2px solid; padding: 7px 0 }
+.workspace .w-inner > .w-tabs { top: 42px; left: 244px; width: 600px }
+.workspace [data-focus=session] .w-sessionbar { border: 0; padding: 14px 20px 4px; white-space: nowrap }
+/* The session header, not the underlying host toolbar, owns the entire rule. */
+.workspace [data-focus=session] .w-tabs { position: relative; border: 0; padding-left: 20px }
+.workspace [data-focus=session] .w-tabs::after { content: ""; position: absolute; left: 0; bottom: 0; width: 1560px; height: 1px; background: var(--edge) }
+
+/* Scene 1, stop 2: every task keeps one colour, so the switching shows before a word is read. */
+.workspace [data-focus=tangle] { left: 530px; top: 116px; width: 500px; padding: 14px 18px 18px; border-radius: 12px; font-size: 16px; line-height: 1.35 }
+.workspace [data-focus=tangle] .w-sessionbar { padding: 2px 0 8px; color: var(--dim) }
+.topic[data-project=lost] { --topic: var(--dim) }
+.topic { position: relative; width: fit-content; max-width: 88%; margin-top: 7px; padding: 6px 12px 7px; border-radius: 9px; background: color-mix(in srgb,var(--topic) 13%,var(--layer)); border-left: 4px solid var(--topic); transition: transform .4s,opacity .4s }
+.topic.mine { margin-left: auto }
+.workspace .topic small { display: block; color: color-mix(in srgb,var(--topic) 76%,var(--fg)); font-size: 12px; font-weight: 650; line-height: 1.3 }
+.topic[data-project=lost] { border-left-style: dashed; background: var(--soft) }
+.topic em { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 13px; font-weight: 600; color: color-mix(in srgb,var(--topic) 76%,var(--fg)) }
+.workspace .topic em svg { width: 14px; stroke-width: 2.6; color: var(--pink) }
+/* Once the thread is lost, the last messages no longer line up. */
+.workspace[data-acted=yes] .topic:nth-last-child(3) { transform: rotate(-1.4deg) translateX(-7px) }
+.workspace[data-acted=yes] .topic:nth-last-child(2) { transform: rotate(1.6deg) translateX(10px) }
+.workspace[data-acted=yes] .topic:last-child { transform: rotate(-1.2deg) translateX(-4px) }
+
+/* Scene 1, stop 3 */
+.workspace [data-focus=extend] { --away: 260px 40px; --touch: -58px 0px; left: 420px; top: 232px; width: 720px; height: 350px }
+.sealed { position: absolute; inset: 0 auto 0 0; width: 380px; padding: 16px 20px; background: var(--layer); border: 3px solid var(--fg); border-radius: 18px; box-shadow: 0 15px 50px #39112b30; font-size: 17px }
+.sealed .w-sessionbar { padding: 0 0 12px; color: var(--dim) }
+.sealed strong { display: block; margin: 14px 0 4px; font-size: 14px; color: var(--dim) }
+.sealed .w-built { height: 50px; margin-top: 8px; padding: 0 14px; border-radius: 10px; background: var(--soft) }
+.sealed .w-built svg:last-child { color: var(--dim) }
+.workspace .sealed > small { position: absolute; bottom: 18px; left: 20px; font-size: 14px }
+.own-tool { position: absolute; right: 0; top: 118px; display: flex; align-items: center; rotate: 4deg; font-size: 17px }
+.own-tool > svg { width: 64px; height: 56px; margin-right: -3px; fill: none; stroke: var(--spot); stroke-width: 6; stroke-linecap: round }
+.own-tool .plug { fill: var(--spot) }
+.no-way { position: absolute; right: -19px; top: 178px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--fg) }
+.workspace .no-way .w-icon { width: 20px; color: var(--layer); stroke-width: 3 }
+.own-tool > div { display: grid; justify-items: center; gap: 4px; width: 210px; padding: 20px 14px; text-align: center; background: var(--layer); border: 3px dashed var(--spot); border-radius: 18px }
+.workspace .own-tool div .w-icon { width: 34px; height: 34px; color: var(--spot) }
+.workspace .own-tool small { font-size: 14px }
+@media (max-width: 700px) {
+  .workspace [data-focus=tangle] { left: 618px; top: 150px; width: 324px; padding: 8px 12px 12px; font-size: 14px }
+  .topic { margin-top: 5px; padding: 4px 10px 5px }
+  .workspace .topic small { font-size: 11px }
+  .topic em { font-size: 12px }
+  .workspace [data-focus=extend] { --away: 60px 180px; --touch: 0px -46px; left: 620px; top: 184px; width: 320px; height: 452px }
+  .sealed { inset: 0 0 auto; width: auto; height: 268px; padding: 12px 16px; font-size: 15px }
+  .sealed strong { margin: 8px 0 0 } .sealed .w-built { height: 40px; margin-top: 6px }
+  .workspace .sealed > small { bottom: 12px; left: 16px; font-size: 13px }
+  .own-tool { flex-direction: column; top: auto; bottom: 0; left: 58px; right: auto; font-size: 15px }
+  .own-tool > svg { rotate: 90deg; scale: .8; margin: -8px 0 -7px }
+  .no-way { right: auto; left: 142px; top: auto; bottom: -19px }
+  .own-tool > div { padding: 10px 14px; width: 204px }
+}
+
+/* Developer examples: the change in a session, and the picture on a question. */
+.workspace .w-change { width: fit-content; max-width: 100%; border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; font-size: 13px }
+.workspace .w-change > div { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--rail); color: var(--dim) }
+.workspace .w-change code { display: block; padding: 5px 34px 5px 12px; font: 13px/20px ui-monospace,Menlo,monospace }
+.workspace .w-change .gone { background: color-mix(in srgb,#ec1313 11%,var(--bg)) }
+.workspace .w-change .new { background: color-mix(in srgb,var(--ok) 15%,var(--bg)) }
+.workspace .w-choices { display: flex; gap: 14px; padding: 8px 12px }
+.workspace .w-choice { width: 46px; height: 46px }
+.workspace .w-folder { padding: 6px 9px }
+.rush .w-meta { gap: 8px }
+.workspace .rush .w-meta { color: var(--tile-ink, var(--dim)) }
+@media (max-width: 700px) { .workspace .rush .w-seat { width: 18px; height: 18px } .workspace .w-change code { padding-right: 12px; font-size: 12px } .workspace .w-choice { width: 40px; height: 40px } }

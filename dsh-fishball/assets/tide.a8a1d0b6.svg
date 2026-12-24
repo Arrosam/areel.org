@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" preserveAspectRatio="none">
+  <defs><path id="current" d="M-20 385C310 -210 756 785 1220 99"/></defs>
+  <g stroke="#c75586" stroke-width="1.1" fill="none" opacity=".32">
+    <use href="#current" y="-89"/>
+    <use href="#current" y="-80"/>
+    <use href="#current" y="-71"/>
+    <use href="#current" y="-62"/>
+    <use href="#current" y="-53"/>
+    <use href="#current" y="-44"/>
+    <use href="#current" y="-35"/>
+    <use href="#current" y="-26"/>
+    <use href="#current" y="-17"/>
+    <use href="#current" y="-8"/>
+    <use href="#current" y="1"/>
+    <use href="#current" y="10"/>
+    <use href="#current" y="19"/>
+    <use href="#current" y="28"/>
+    <use href="#current" y="37"/>
+    <use href="#current" y="46"/>
+  </g>
+</svg>
