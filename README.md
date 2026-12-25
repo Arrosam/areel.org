@@ -25,6 +25,7 @@ and each page carries its own copy of the design tokens.
 | `dsh-fishball/en/` | DSH-Fishball's official site, in English: a scroll-driven tour (sticky stage) of task splitting, its own plugin space and the Task Board |
 | `dsh-fishball/zh/` | DSH-Fishball's official site, in Chinese |
 | `dsh-fishball/assets/` | The one stylesheet and script both DSH-Fishball pages share — unlike the other pages, which carry their own copies, because these two differ only in copy |
+| `dsh-fishball/_tools/downloads.mjs` | The desktop app's download buttons on both welcome screens. To release a platform, put its installer's address in this file and run it with Node; an empty address reads “coming soon” |
 | `dsh-fishball/favicon.svg` | DSH-Fishball's mark — FishMark on the launcher's ink tile |
 
 ### `en/` and `zh/`
