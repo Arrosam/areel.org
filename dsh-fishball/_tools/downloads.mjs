@@ -4,9 +4,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const addresses = {
-  windows: "",
-  macos: "",
-  linux: ""
+  windows: "https://github.com/Arrosam/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-test-setup.exe",
+  macos: "https://github.com/Arrosam/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-mac-arm64.zip",
+  linux: "https://github.com/Arrosam/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-amd64.deb"
 };
 // Once released, these say "Test version" instead of "Download".
 const testing = ["windows"];
