@@ -1081,15 +1081,14 @@ body{ line-height:1.75; }
               <svg class="unit-mark" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7.4 16.6V9.9l3.9-4.3h7.1v7.1l-4.3 3.9zM7.4 16.6 2.6 21.4h4.8z" fill="currentColor"/>
                 <rect class="eye" x="14.6" y="7.4" width="2" height="2"/>
-              </svg>DSH-Fishball<sup>V3</sup><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
+              </svg>DSH-Fishball<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
             </a>
           </h2>
-          <p class="unit-kicker">DeepSeek Harness (DSH) 上的常驻个人助手会话。通过标准 <span class="k">MCP + OAuth 2.1</span> 统筹其它 DSH 会话，汇总进度、处理审批并分派任务，自身不直接改写本地文件。</p>
+          <p class="unit-kicker">开源的个人智能体，有桌面应用，也有 DeepSeek Harness (DSH) 插件。通过标准 <span class="k">MCP + OAuth 2.1</span> 统筹其它会话，汇总进度、处理审批并分派任务，自身不直接改写你的项目文件。</p>
         </div>
         <div class="tags">
-          <span class="tag hot">V3 Alpha</span>
-          <span class="tag">DSH</span>
-          <span class="tag">源码同库</span>
+          <span class="tag hot">桌面应用</span>
+          <span class="tag">DSH 插件</span>
           <span class="tag">MCP · OAuth 2.1</span>
           <span class="tag">MIT</span>
         </div>
@@ -1099,12 +1098,12 @@ body{ line-height:1.75; }
         <div>
           <h3>核心架构 — 一个总管会话，一条公开接口</h3>
           <p class="hit">一个会话统筹全局。<br><em>其余会话专注干活。</em></p>
-          <p><strong>Fishball 在 DSH 里维护一条长期在线的个人助手会话。</strong>它从其它工作会话和插件汇集进展，整理任务清单，在授权范围内代为处理权限审批、提问与方案评审，并把具体任务派给对应会话——自己始终不直接动本地工作区文件。</p>
-          <p>两端代码彼此零依赖：被管理侧通过 <code class="inl">dsh-connector</code> 暴露标准 MCP 接口，Fishball 像普通 MCP 客户端一样接入。<span class="k">既可一条命令装好内嵌整合版，也能独立部署、跨机互联，或让其它 MCP Agent 直接接入。</span></p>
+          <p><strong>Fishball 在 DSH 里维护一条长期在线的个人助手会话。</strong>它从其它工作会话和插件汇集进展，整理任务清单，在授权范围内代为处理权限审批、提问与方案评审，并把具体任务派给对应会话——自己始终不直接动你的项目文件。</p>
+          <p>两端代码彼此零依赖：被管理侧通过 <code class="inl">dsh-agent-connector</code> 暴露标准 MCP 接口，Fishball 像普通 MCP 客户端一样接入。<span class="k">可以用桌面应用，可以一条命令装进 DSH，也能独立部署、跨机互联，或让其它 MCP Agent 直接接入。</span></p>
 
           <div class="cmd-strip" aria-label="一键安装命令">
             <span class="prompt">$</span>
-            <span>dsh plugin --profile web add dsh-fishball-bundle@1.0.0-alpha.1</span>
+            <span>dsh plugin --profile web add dsh-fishball-bundle</span>
           </div>
         </div>
 
@@ -1112,79 +1111,79 @@ body{ line-height:1.75; }
           <h3>各组件如何协作</h3>
           <div class="schematic">
             <div class="node accent">
-              <span class="lbl">统一入口 · 一键内嵌整合包</span>
+              <span class="lbl">DSH 里的入口 · 一键内嵌整合包</span>
               <span class="val">dsh-fishball-bundle</span>
             </div>
             <div class="wire"><span>一条命令打包两端与子实例桥接</span></div>
             <div class="node">
               <span class="lbl">被管 DSH 侧 · MCP + OAuth 2.1</span>
-              <span class="val">dsh-connector <span style="font-weight:400;color:var(--ink-60)">(connector · adapter · watchdog)</span></span>
+              <span class="val">dsh-agent-connector</span>
             </div>
             <div class="wire"><span>/api/agent/mcp — 唯一公开接口</span></div>
             <div class="node">
               <span class="lbl">托管桥接 · 隔离运行子 DSH</span>
-              <span class="val">dsh-fishball-instance <span style="font-weight:400;color:var(--ink-60)">(dsh-instance)</span></span>
+              <span class="val">dsh-instance</span>
             </div>
             <div class="wire"><span>拉起子进程并同步模型与凭证</span></div>
             <div class="node accent">
               <span class="lbl">助手侧 · 核心运行时与组件</span>
-              <span class="val">dsh-fishball <span style="font-weight:400;color:var(--ink-60)">(core · board · heartbeat · taskboard)</span></span>
+              <span class="val">fishball-core <span style="font-weight:400;color:var(--ink-60)">(taskboard · heartbeat)</span></span>
             </div>
           </div>
         </div>
 
         <div class="usecases" id="dsh-fishball-components">
-          <div class="uc-head mono">一个仓库</div>
+          <div class="uc-head mono">三个仓库</div>
           <div class="repo-grid">
 
-            <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener" style="grid-column:1 / -1">
+            <a class="repo-card" href="https://github.com/Arrosam/fishball-desktop" target="_blank" rel="noopener" style="grid-column:1 / -1">
               <div class="repo-top">
-                <span class="repo-role mono">01 · 推荐入口 · 仓库根目录</span>
+                <span class="repo-role mono">01 · 推荐入口 · 桌面应用</span>
+                <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
+              </div>
+              <h4 class="repo-name">fishball-desktop</h4>
+              <p class="repo-desc">鱼丸的独立桌面应用，不用先装 DSH。可以用任何模型提供商，还能只读地查看这台电脑上编程智能体的会话。</p>
+              <div class="repo-pkgs">Windows（测试版）· macOS · Linux</div>
+            </a>
+
+            <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">
+              <div class="repo-top">
+                <span class="repo-role mono">02 · DSH 插件 · 一次装齐</span>
                 <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
               </div>
               <h4 class="repo-name">dsh-fishball-bundle</h4>
-              <p class="repo-desc">一键安装内嵌版，也提供独立部署与外部 MCP 接入指南。</p>
+              <p class="repo-desc">适合已经在用 DSH 的人：装一次就带齐连接器和独立运行的 Fishball，也有独立部署指南。</p>
               <div class="repo-pkgs">npm · dsh-fishball-bundle</div>
             </a>
 
-            <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball/tree/main/dsh-connector" target="_blank" rel="noopener">
+            <a class="repo-card" href="https://github.com/Arrosam/dsh-agent-connector" target="_blank" rel="noopener">
               <div class="repo-top">
-                <span class="repo-role mono">02 · 被管侧连接器</span>
+                <span class="repo-role mono">03 · 连接器 · 独立仓库</span>
                 <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
               </div>
-              <h4 class="repo-name">dsh-connector</h4>
-              <p class="repo-desc">通过 MCP + OAuth 2.1 开放 DSH 会话，提供会话移交/收回与侧栏界面，可选装适配器连接另一套 DSH。</p>
-              <div class="repo-pkgs">npm · dsh-agent-connector · dsh-connector-adapter · dsh-connector-shared</div>
+              <h4 class="repo-name">dsh-agent-connector</h4>
+              <p class="repo-desc">让别的 agent 和你的手机通过 MCP + OAuth 2.1 管理 DSH 会话，提供会话移交/收回。不装鱼丸也能单独用。</p>
+              <div class="repo-pkgs">npm · dsh-agent-connector</div>
             </a>
 
             <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball/tree/main/dsh-fishball" target="_blank" rel="noopener">
               <div class="repo-top">
-                <span class="repo-role mono">03 · 助手运行时</span>
+                <span class="repo-role mono">04 · 助手运行时</span>
                 <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
               </div>
-              <h4 class="repo-name">dsh-fishball</h4>
-              <p class="repo-desc">让一条 DSH 会话成为常驻总管助手，内置人设、私有 Skills 和配对界面。</p>
-              <div class="repo-pkgs">npm · fishball-core · fishball-shared</div>
+              <h4 class="repo-name">fishball-core</h4>
+              <p class="repo-desc">常驻的总管助手，内置人设和私有 Skills，自带任务板，以及空闲时保持提示缓存的心跳。</p>
+              <div class="repo-pkgs">npm · fishball-core · fishball-taskboard · fishball-heartbeat · fishball-shared</div>
             </a>
 
             <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball/tree/main/dsh-fishball-instance" target="_blank" rel="noopener">
               <div class="repo-top">
-                <span class="repo-role mono">04 · 子实例托管桥</span>
+                <span class="repo-role mono">05 · 子实例托管桥</span>
                 <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
               </div>
-              <h4 class="repo-name">dsh-fishball-instance</h4>
+              <h4 class="repo-name">dsh-instance</h4>
               <p class="repo-desc">在隔离的子 DSH 中运行 Fishball，同步 API-Key 模型配置并签发连接令牌。</p>
               <div class="repo-pkgs">npm · dsh-instance</div>
-            </a>
-
-            <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball/tree/main/amenities" target="_blank" rel="noopener">
-              <div class="repo-top">
-                <span class="repo-role mono">05 · 可选组件</span>
-                <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
-              </div>
-              <h4 class="repo-name">amenities</h4>
-              <p class="repo-desc">两套整合包为 Fishball 与被管 DSH 提供可选组件：工作看板、缓存心跳、任务面板、顾问与 Watchdog。</p>
-              <div class="repo-pkgs">npm · fishball-amenities · dsh-connector-amenities · fishball-board · fishball-heartbeat · fishball-taskboard · fishball-consultant · dsh-connector-watchdog</div>
             </a>
 
           </div>
@@ -1192,11 +1191,8 @@ body{ line-height:1.75; }
       </div>
 
       <div class="actions">
-        <a class="btn solid" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">
-          从 bundle 一键安装
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg>
-        </a>
-        <a class="btn ghost" href="../dsh-fishball/zh/">官方网站</a>
+        <a class="btn solid" href="../dsh-fishball/zh/">下载桌面应用</a>
+        <a class="btn ghost" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">安装 DSH 插件</a>
       </div>
     </article>
   </div>

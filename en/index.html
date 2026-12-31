@@ -1112,15 +1112,14 @@ section{ padding-block:clamp(3.5rem,9vh,7rem); }
               <svg class="unit-mark" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7.4 16.6V9.9l3.9-4.3h7.1v7.1l-4.3 3.9zM7.4 16.6 2.6 21.4h4.8z" fill="currentColor"/>
                 <rect class="eye" x="14.6" y="7.4" width="2" height="2"/>
-              </svg>DSH-Fishball<sup>V3</sup><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
+              </svg>DSH-Fishball<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
             </a>
           </h2>
-          <p class="unit-kicker">Always-on personal assistant for DeepSeek Harness. Coordinates your other DSH sessions over <span class="k">MCP + OAuth 2.1</span> without writing local files directly.</p>
+          <p class="unit-kicker">An open-source personal agent, as a desktop app or a plugin for DeepSeek Harness (DSH). Coordinates your other sessions over <span class="k">MCP + OAuth 2.1</span> without editing your project files itself.</p>
         </div>
         <div class="tags">
-          <span class="tag hot">V3 Alpha</span>
-          <span class="tag">DSH</span>
-          <span class="tag">Monorepo</span>
+          <span class="tag hot">Desktop app</span>
+          <span class="tag">DSH plugin</span>
           <span class="tag">MCP · OAuth 2.1</span>
           <span class="tag">MIT</span>
         </div>
@@ -1130,12 +1129,12 @@ section{ padding-block:clamp(3.5rem,9vh,7rem); }
         <div>
           <h3>The core — one manager, one public seam</h3>
           <p class="hit">One session watches.<br><em>The rest do the work.</em></p>
-          <p><strong>Fishball keeps one long-lived session that sits above your worker sessions.</strong> It gathers status, tracks tasks, relays or approves in-scope permission requests, questions, and plan reviews, and dispatches work on your behalf — while never editing local workspace files itself.</p>
-          <p>The two sides never import each other. A managed DSH exposes its sessions over standard MCP through <code class="inl">dsh-connector</code>, and Fishball talks to that endpoint like any other MCP client. <span class="k">Install one bundle for embedded mode, or run it standalone across machines.</span></p>
+          <p><strong>Fishball keeps one long-lived session that sits above your worker sessions.</strong> It gathers status, tracks tasks, relays or approves in-scope permission requests, questions, and plan reviews, and dispatches work on your behalf — while never editing your project files itself.</p>
+          <p>The two sides never import each other. A managed DSH exposes its sessions over standard MCP through <code class="inl">dsh-agent-connector</code>, and Fishball talks to that endpoint like any other MCP client. <span class="k">Get the desktop app, add one bundle to your DSH, or run it standalone across machines.</span></p>
 
           <div class="cmd-strip" aria-label="One-command install">
             <span class="prompt">$</span>
-            <span>dsh plugin --profile web add dsh-fishball-bundle@1.0.0-alpha.1</span>
+            <span>dsh plugin --profile web add dsh-fishball-bundle</span>
           </div>
         </div>
 
@@ -1143,79 +1142,79 @@ section{ padding-block:clamp(3.5rem,9vh,7rem); }
           <h3>How the components fit</h3>
           <div class="schematic">
             <div class="node accent">
-              <span class="lbl">Entry · All-in-one bundle</span>
+              <span class="lbl">Entry in DSH · All-in-one bundle</span>
               <span class="val">dsh-fishball-bundle</span>
             </div>
             <div class="wire"><span>one command installs both sides</span></div>
             <div class="node">
               <span class="lbl">Managed DSH side · MCP + OAuth 2.1</span>
-              <span class="val">dsh-connector <span style="font-weight:400;color:var(--ink-60)">(connector · adapter · watchdog)</span></span>
+              <span class="val">dsh-agent-connector</span>
             </div>
             <div class="wire"><span>/api/agent/mcp — public seam only</span></div>
             <div class="node">
               <span class="lbl">Hosted bridge · Isolated child DSH</span>
-              <span class="val">dsh-fishball-instance <span style="font-weight:400;color:var(--ink-60)">(dsh-instance)</span></span>
+              <span class="val">dsh-instance</span>
             </div>
             <div class="wire"><span>launches &amp; syncs child runtime</span></div>
             <div class="node accent">
               <span class="lbl">Assistant side · Runtime &amp; amenities</span>
-              <span class="val">dsh-fishball <span style="font-weight:400;color:var(--ink-60)">(core · board · heartbeat · taskboard)</span></span>
+              <span class="val">fishball-core <span style="font-weight:400;color:var(--ink-60)">(taskboard · heartbeat)</span></span>
             </div>
           </div>
         </div>
 
         <div class="usecases" id="dsh-fishball-components">
-          <div class="uc-head mono">One repository</div>
+          <div class="uc-head mono">Three repositories</div>
           <div class="repo-grid">
 
-            <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener" style="grid-column:1 / -1">
+            <a class="repo-card" href="https://github.com/Arrosam/fishball-desktop" target="_blank" rel="noopener" style="grid-column:1 / -1">
               <div class="repo-top">
-                <span class="repo-role mono">01 · Start here · Repository root</span>
+                <span class="repo-role mono">01 · Start here · Desktop app</span>
+                <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
+              </div>
+              <h4 class="repo-name">fishball-desktop</h4>
+              <p class="repo-desc">Fishball as an app of its own, no DSH needed. It works with any model provider and also shows the sessions of the coding agents on your computer, read-only.</p>
+              <div class="repo-pkgs">Windows (test version) · macOS · Linux</div>
+            </a>
+
+            <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">
+              <div class="repo-top">
+                <span class="repo-role mono">02 · Plugin for DSH · One install</span>
                 <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
               </div>
               <h4 class="repo-name">dsh-fishball-bundle</h4>
-              <p class="repo-desc">One-click embedded install, plus guides for standalone setup and external MCP integration.</p>
+              <p class="repo-desc">For people who already work in DSH: one install brings the connector and a Fishball of its own, with guides for standalone setup.</p>
               <div class="repo-pkgs">npm · dsh-fishball-bundle</div>
             </a>
 
-            <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball/tree/main/dsh-connector" target="_blank" rel="noopener">
+            <a class="repo-card" href="https://github.com/Arrosam/dsh-agent-connector" target="_blank" rel="noopener">
               <div class="repo-top">
-                <span class="repo-role mono">02 · Managed DSH</span>
+                <span class="repo-role mono">03 · Connector · Own repository</span>
                 <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
               </div>
-              <h4 class="repo-name">dsh-connector</h4>
-              <p class="repo-desc">Exposes DSH sessions over MCP + OAuth 2.1, with Hand over / Take back controls, a sidebar UI, and an optional adapter for connecting to another DSH.</p>
-              <div class="repo-pkgs">npm · dsh-agent-connector · dsh-connector-adapter · dsh-connector-shared</div>
+              <h4 class="repo-name">dsh-agent-connector</h4>
+              <p class="repo-desc">Lets other agents and your phone manage a DSH’s sessions over MCP + OAuth 2.1, with Hand over / Take back controls. Works without Fishball too.</p>
+              <div class="repo-pkgs">npm · dsh-agent-connector</div>
             </a>
 
             <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball/tree/main/dsh-fishball" target="_blank" rel="noopener">
               <div class="repo-top">
-                <span class="repo-role mono">03 · Assistant runtime</span>
+                <span class="repo-role mono">04 · Assistant runtime</span>
                 <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
               </div>
-              <h4 class="repo-name">dsh-fishball</h4>
-              <p class="repo-desc">Turns one DSH session into the always-on assistant, with its own persona, private Skills, and pairing UI.</p>
-              <div class="repo-pkgs">npm · fishball-core · fishball-shared</div>
+              <h4 class="repo-name">fishball-core</h4>
+              <p class="repo-desc">The always-on assistant with its persona and private Skills. It brings the task board and the heartbeat that keeps the prompt cache warm.</p>
+              <div class="repo-pkgs">npm · fishball-core · fishball-taskboard · fishball-heartbeat · fishball-shared</div>
             </a>
 
             <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball/tree/main/dsh-fishball-instance" target="_blank" rel="noopener">
               <div class="repo-top">
-                <span class="repo-role mono">04 · Hosted bridge</span>
+                <span class="repo-role mono">05 · Hosted bridge</span>
                 <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
               </div>
-              <h4 class="repo-name">dsh-fishball-instance</h4>
+              <h4 class="repo-name">dsh-instance</h4>
               <p class="repo-desc">Runs Fishball in an isolated child DSH, syncs API-key model providers, and provisions its connection token.</p>
               <div class="repo-pkgs">npm · dsh-instance</div>
-            </a>
-
-            <a class="repo-card" href="https://github.com/Arrosam/dsh-fishball/tree/main/amenities" target="_blank" rel="noopener">
-              <div class="repo-top">
-                <span class="repo-role mono">05 · Optional add-ons</span>
-                <svg class="repo-arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
-              </div>
-              <h4 class="repo-name">amenities</h4>
-              <p class="repo-desc">Two bundles group optional add-ons for Fishball and the managed DSH — work board, cache heartbeat, taskboard, consultant, and Watchdog.</p>
-              <div class="repo-pkgs">npm · fishball-amenities · dsh-connector-amenities · fishball-board · fishball-heartbeat · fishball-taskboard · fishball-consultant · dsh-connector-watchdog</div>
             </a>
 
           </div>
@@ -1223,11 +1222,8 @@ section{ padding-block:clamp(3.5rem,9vh,7rem); }
       </div>
 
       <div class="actions">
-        <a class="btn solid" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">
-          Install via bundle
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg>
-        </a>
-        <a class="btn ghost" href="../dsh-fishball/en/">Official site</a>
+        <a class="btn solid" href="../dsh-fishball/en/">Download the desktop app</a>
+        <a class="btn ghost" href="https://github.com/Arrosam/dsh-fishball" target="_blank" rel="noopener">Install the DSH plugin</a>
       </div>
     </article>
   </div>
