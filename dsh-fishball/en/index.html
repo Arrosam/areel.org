@@ -51,6 +51,7 @@
   <nav aria-label="Main navigation">
     <a href="#tour">Demo</a>
     <a href="#install">Install</a>
+    <a href="../essay/en/">Why Fishball</a>
   </nav>
   <div class="options">
     <a class="lang" lang="zh-CN" hreflang="zh" href="../zh/"><svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20m-10-10q-9 10 0 20 9-10 0-20Z"/></svg>中文</a>
@@ -74,7 +75,7 @@
           <!-- /downloads -->
         </div>
         <span class="computers">For computers.</span>
-        <a class="plugin" href="#install">Or use the DSH plugin<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a class="plugin" href="#plugin">Or use the DSH plugin<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         <small class="tested">The Windows and Linux versions have not been tested by hand</small>
       </div>
       <a class="cue" href="#tour">Scroll to see Fishball at work<svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -206,33 +207,61 @@
   <section class="wrap setup" id="install" data-success="Copied" data-manual="Text selected. Copy it manually.">
     <div>
       <h2>Install Fishball</h2>
-      <p>The plugin is for macOS and Linux. On Windows, please use the desktop app. Requires DSH 0.4.0-rc.1 or later in the 0.4.0 series, with Node.js 24.22.3 or a later 24.x, or 26.13.1+.</p>
+      <p>Most people only need Fishball Desktop — a standalone app with its own runtime, no Node.js or DSH setup required. If you already work in DSH, you can add the plugin bundle instead.</p>
       <div class="links">
-        <a href="https://github.com/Areel-Fishball/dsh-fishball#readme">Installation guide<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/Areel-Fishball/fishball-desktop/releases/tag/v1.5.0">Desktop releases (v1.5.0)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/Areel-Fishball/fishball-desktop">Desktop source<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/Areel-Fishball/dsh-fishball#readme">Plugin guide<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="https://www.npmjs.com/package/dsh-fishball-bundle">npm package<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a href="https://github.com/Areel-Fishball/dsh-fishball">Fishball is open source under the MIT License · Source</a>
+        <a href="../essay/en/">Design essay · 25 sources</a>
       </div>
     </div>
     <ol>
       <li>
         <h3>Choose one way to install</h3>
-          <h4>In DSH</h4>
-          <p>Open Plugins → Add plugin, choose “Install a third-party plugin”, then enter the package name.</p>
+          <h4>Desktop app — macOS, Windows &amp; Linux (recommended)</h4>
+          <p>Signed and notarized by Apple on macOS (Apple silicon). First start downloads the Fishball runtime (~200 MB) and opens offline after that. Also views local Claude Code, Codex, DSH and Antigravity sessions read-only.</p>
+          <div class="links">
+            <a href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-mac-arm64.dmg">macOS (.dmg)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-amd64.deb">Linux (.deb)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-test-setup.exe">Windows (.exe, test version)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <h4>Or install on macOS with Homebrew</h4>
+          <p>Installs the signed Fishball Desktop app into Applications.</p>
+          <div class="snippet">
+            <code id="brew">brew tap areel-fishball/tap &amp;&amp; brew trust --cask areel-fishball/tap/fishball &amp;&amp; brew install --cask areel-fishball/tap/fishball</code>
+            <button hidden data-copy="brew" aria-label="Copy Homebrew command"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>Copy</span></button>
+          </div>
+          <div role="status"></div>
+          <h4 id="plugin">Or add the DSH plugin (macOS &amp; Linux)</h4>
+          <p>Requires DSH 0.4.0-rc.1 or later in the 0.4.0 series, with Node.js 24.22.3+ (24.x) or 26.13.1+. In DSH, open Plugins → Add plugin → “Install a third-party plugin” and enter:</p>
           <div class="snippet">
             <code id="package">dsh-fishball-bundle</code>
             <button hidden data-copy="package" aria-label="Copy package name"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>Copy</span></button>
           </div>
           <div role="status"></div>
-          <h4>In a terminal</h4>
-          <p>Quit DSH first. Replace <code>web</code> with your DSH profile name, then run the command.</p>
+          <p>Or quit DSH first, replace <code>web</code> with your DSH profile name, and run in a terminal:</p>
           <div class="snippet">
             <code id="command">dsh plugin --profile web add dsh-fishball-bundle</code>
             <button hidden data-copy="command" aria-label="Copy command"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>Copy</span></button>
           </div>
           <div role="status"></div>
       </li>
-      <li><h3>Open Fishball and choose a model</h3><p>Start DSH and select Fishball in the sidebar. Setup can sync eligible API key providers. Fishball uses its own DSH instance’s current default model.</p></li>
-      <li><h3>Get to work</h3><p>Give Fishball a project goal and explain what counts as done, or choose “Hand over to Fishball” from an eligible session’s menu.</p></li>
+      <li><h3>Open Fishball and choose your models</h3><p>Pick your model provider (or local model server) — you can use a strong model to manage projects and a faster model for tasks. In DSH plugin mode, setup can sync eligible API-key providers automatically.</p></li>
+      <li><h3>Get to work</h3><p>Give Fishball a project goal and what counts as done, set a develop-then-test procedure for fresh-session verification, or hand an existing DSH session over from its menu.</p></li>
+      <li>
+        <h3>Reading on a phone?</h3>
+        <p>Companion apps for Android and iPhone (paired to your computer by QR code) are in active development. Copy this link for your computer, or star the repositories on GitHub to follow mobile releases:</p>
+        <div class="snippet">
+          <code id="desk-link">https://www.areel.org/dsh-fishball/en/</code>
+          <button hidden data-copy="desk-link" aria-label="Copy page link"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>Copy</span></button>
+        </div>
+        <div role="status"></div>
+        <div class="links">
+          <a href="https://github.com/Areel-Fishball/fishball-desktop">Star fishball-desktop on GitHub<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://github.com/Areel-Fishball/fishball-android">Android preview repo<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </li>
     </ol>
   </section>
   <section id="safety">
@@ -259,9 +288,10 @@
   </section>
 </main>
 <footer class="wrap">
-  <span>DSH-Fishball · <a href="https://github.com/Areel-Fishball/dsh-fishball/blob/main/LICENSE">open source under the MIT License</a></span>
+  <span>Fishball · <a href="https://github.com/Areel-Fishball/dsh-fishball/blob/main/LICENSE">open source under the MIT License</a></span>
+  <a href="../essay/en/">Why Fishball</a>
   <a href="https://www.areel.org/en/">areel.org<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  <a href="https://github.com/Areel-Fishball/dsh-fishball">GitHub<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://github.com/Areel-Fishball">GitHub<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <a href="#top">Back to top<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
 </footer>
 </body>

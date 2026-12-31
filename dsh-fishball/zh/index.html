@@ -51,6 +51,7 @@
   <nav aria-label="主导航">
     <a href="#tour">演示</a>
     <a href="#install">安装</a>
+    <a href="../essay/zh/">设计理念</a>
   </nav>
   <div class="options">
     <a class="lang" lang="en" hreflang="en" href="../en/"><svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20m-10-10q-9 10 0 20 9-10 0-20Z"/></svg>EN</a>
@@ -74,7 +75,7 @@
           <!-- /downloads -->
         </div>
         <span class="computers">客户端在电脑上用。</span>
-        <a class="plugin" href="#install">也可以装 DSH 插件版<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a class="plugin" href="#plugin">也可以装 DSH 插件版<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         <small class="tested">Windows 及 Linux 版未经实际人工测试</small>
       </div>
       <a class="cue" href="#tour">向下滚动，看鱼丸怎么做<svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -206,33 +207,61 @@
   <section class="wrap setup" id="install" data-success="已复制" data-manual="已选中文本，请手动复制。">
     <div>
       <h2>安装鱼丸</h2>
-      <p>插件版目前支持 macOS 和 Linux，Windows 用户请用桌面版。需要 DSH 0.4.0-rc.1 或更高版本（仅限 0.4.0 系列），以及 Node.js 24.22.3 及以上的 24.x，或 26.13.1+。</p>
+      <p>大多数用户直接安装独立桌面版即可——内置运行环境，无需预先安装 Node.js 或 DSH。如果你已经在使用 DSH，也可以添加插件整合包。</p>
       <div class="links">
-        <a href="https://github.com/Areel-Fishball/dsh-fishball/blob/main/README.zh-CN.md">安装文档<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/Areel-Fishball/fishball-desktop/releases/tag/v1.5.0">桌面版发行页 (v1.5.0)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/Areel-Fishball/fishball-desktop">桌面版源码<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/Areel-Fishball/dsh-fishball/blob/main/README.zh-CN.md">插件文档<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="https://www.npmjs.com/package/dsh-fishball-bundle">npm 整合包<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a href="https://github.com/Areel-Fishball/dsh-fishball">鱼丸按 MIT 许可证开源 · 查看源码</a>
+        <a href="../essay/zh/">设计长文 · 25 篇文献</a>
       </div>
     </div>
     <ol>
       <li>
-        <h3>添加整合包，二选一</h3>
-          <h4>在 DSH 里</h4>
-          <p>打开「插件 → 添加插件」，选择「安装第三方插件」，再输入包名。</p>
+        <h3>选择一种方式安装</h3>
+          <h4>独立桌面版 — macOS、Windows 与 Linux（推荐）</h4>
+          <p>macOS 版（Apple 芯片）已完成 Apple 签名与公证。首次启动会自动下载鱼丸运行时（约 200 MB），之后即可离线启动；同时支持只读查看本机 Claude Code、Codex、DSH 与 Antigravity 的会话记录。</p>
+          <div class="links">
+            <a href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-mac-arm64.dmg">macOS (.dmg)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-amd64.deb">Linux (.deb)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-test-setup.exe">Windows (.exe 测试版)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <h4>macOS 也可以通过 Homebrew 安装</h4>
+          <p>在终端运行一行命令，自动将已公证的 Fishball Desktop 装入「应用程序」。</p>
+          <div class="snippet">
+            <code id="brew">brew tap areel-fishball/tap &amp;&amp; brew trust --cask areel-fishball/tap/fishball &amp;&amp; brew install --cask areel-fishball/tap/fishball</code>
+            <button hidden data-copy="brew" aria-label="复制 Homebrew 命令"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>复制</span></button>
+          </div>
+          <div role="status"></div>
+          <h4 id="plugin">或添加 DSH 插件整合包（macOS 与 Linux）</h4>
+          <p>需要 DSH 0.4.0-rc.1 或更高版本（仅限 0.4.0 系列），以及 Node.js 24.22.3+（24.x）或 26.13.1+。打开 DSH「插件 → 添加插件 → 安装第三方插件」，输入包名：</p>
           <div class="snippet">
             <code id="package">dsh-fishball-bundle</code>
             <button hidden data-copy="package" aria-label="复制包名"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>复制</span></button>
           </div>
           <div role="status"></div>
-          <h4>在终端里</h4>
-          <p>先退出 DSH。把 <code>web</code> 换成你的 DSH 配置名，再运行命令。</p>
+          <p>或先退出 DSH，把 <code>web</code> 换成你的 DSH 配置名，在终端运行：</p>
           <div class="snippet">
             <code id="command">dsh plugin --profile web add dsh-fishball-bundle</code>
             <button hidden data-copy="command" aria-label="复制命令"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>复制</span></button>
           </div>
           <div role="status"></div>
       </li>
-      <li><h3>打开鱼丸，选好模型</h3><p>打开 DSH，点侧栏的 Fishball。首次设置时可同步符合条件的 API 密钥型模型服务。鱼丸使用子实例当前的默认模型。</p></li>
-      <li><h3>开始工作</h3><p>告诉鱼丸项目目标和验收标准，或从可移交的会话菜单里选「交给 Fishball」。</p></li>
+      <li><h3>打开鱼丸，选好模型</h3><p>配置你的模型服务或本地模型地址——可以用强模型管项目，用轻量模型跑任务。DSH 插件版首次设置时可自动同步符合条件的 API 密钥型模型服务。</p></li>
+      <li><h3>从一句话开始工作</h3><p>告诉鱼丸项目目标与验收标准，配置「先开发、后新会话测试」的工序流程，平时只需在弹出卡片时拍板验收。</p></li>
+      <li>
+        <h3>正在用手机浏览？</h3>
+        <p>扫码配对电脑的 Android 与 iPhone 手机端正在开发中。你可以先复制本页链接发到电脑打开，或在 GitHub 点 Star 获取桌面端与手机端的更新提醒：</p>
+        <div class="snippet">
+          <code id="desk-link">https://www.areel.org/dsh-fishball/zh/</code>
+          <button hidden data-copy="desk-link" aria-label="复制页面链接"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span>复制</span></button>
+        </div>
+        <div role="status"></div>
+        <div class="links">
+          <a href="https://github.com/Areel-Fishball/fishball-desktop">在 GitHub 点 Star (fishball-desktop)<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://github.com/Areel-Fishball/fishball-android">Android 预览仓库<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </li>
     </ol>
   </section>
   <section id="safety">
@@ -259,9 +288,10 @@
   </section>
 </main>
 <footer class="wrap">
-  <span>DSH-Fishball · <a href="https://github.com/Areel-Fishball/dsh-fishball/blob/main/LICENSE">按 MIT 许可证开源</a></span>
+  <span>Fishball · <a href="https://github.com/Areel-Fishball/dsh-fishball/blob/main/LICENSE">按 MIT 许可证开源</a></span>
+  <a href="../essay/zh/">设计理念</a>
   <a href="https://www.areel.org/zh/">areel.org<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  <a href="https://github.com/Areel-Fishball/dsh-fishball">GitHub<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://github.com/Areel-Fishball">GitHub<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <a href="#top">回到顶部<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
 </footer>
 </body>

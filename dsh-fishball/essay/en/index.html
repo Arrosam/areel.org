@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop building companies for your AI | Design the organization around the agents</title>
+  <meta name="description" content="When you work with five AI agents at once, why are you the one worn out by noon? Six hidden costs, four ways agents differ from humans, and six rules for agent organizations.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1b131c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fffafb">
+  <script>document.documentElement.dataset.theme = /^(light|dark)$/.exec(new URLSearchParams(location.search).get("theme"))?.[0] ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <meta property="og:title" content="Stop building companies for your AI — Design the organization around the agents">
+  <meta property="og:description" content="When five AIs do the work all morning, why are you the one exhausted by noon? Six costs, four physical differences between agents and humans, and six organization rules.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.areel.org/dsh-fishball/essay/en/">
+  <meta property="og:site_name" content="Fishball">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://www.areel.org/dsh-fishball/assets/share-en.9bd9c385.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.areel.org/dsh-fishball/essay/en/">
+  <link rel="alternate" hreflang="en" href="https://www.areel.org/dsh-fishball/essay/en/">
+  <link rel="alternate" hreflang="zh" href="https://www.areel.org/dsh-fishball/essay/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://www.areel.org/dsh-fishball/essay/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #fffafb; --ink: #101010; --text: #3d383b; --muted: #6e6268;
+      --line: #e2cfd7; --surface: #faedf2; --card: #ffffff;
+      --accent: #c90058; --spot: #ec0a6e; --good: #0f766e; --warn: #b45309;
+      --control: 8px; --hair: 1px solid var(--line);
+      --mono: ui-monospace, Menlo, Consolas, monospace;
+      --gutter: clamp(20px, 5vw, 64px);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #1b131c; --ink: #fff6fa; --text: #e2d2dc; --muted: #a992a0;
+      --line: #573447; --surface: #2b1c2a; --card: #231722;
+      --accent: #ff65a7; --spot: #ff4f9a; --good: #2dd4bf; --warn: #fbbf24;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --page: #1b131c; --ink: #fff6fa; --text: #e2d2dc; --muted: #a992a0;
+        --line: #573447; --surface: #2b1c2a; --card: #231722;
+        --accent: #ff65a7; --spot: #ff4f9a; --good: #2dd4bf; --warn: #fbbf24;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font: 1.0625rem/1.76 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { width: min(1040px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+    .prose { width: min(720px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+    header, footer { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: .94rem; font-weight: 550; padding-block: 18px; }
+    header { border-bottom: var(--hair); }
+    footer { border-top: var(--hair); margin-top: 72px; color: var(--muted); }
+    footer span { margin-right: auto; }
+    .brand { font-size: 1.18rem; font-weight: 750; letter-spacing: -.035em; display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); text-decoration: none; }
+    .brand img { border-radius: 22%; outline: 1px solid var(--line); }
+    header a, footer a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; }
+    header a:hover, footer a:hover { color: var(--accent); }
+    .options { display: flex; align-items: center; gap: 12px; }
+    #theme { cursor: pointer; background: none; color: inherit; width: 38px; height: 38px; border: var(--hair); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+    #theme:hover { color: var(--accent); }
+    [data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
+    .icon { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .hero { padding: clamp(44px, 7vw, 84px) 0 28px; }
+    .eyebrow { color: var(--accent); font-weight: 700; font-size: .88rem; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 12px; }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.15rem); line-height: 1.12; letter-spacing: -.04em; margin: 0 0 18px; text-wrap: balance; }
+    .subtitle { font-size: clamp(1.12rem, 1.6vw, 1.32rem); color: var(--muted); line-height: 1.55; margin: 0; text-wrap: balance; }
+    .meta { margin-top: 22px; padding-top: 18px; border-top: var(--hair); font-size: .9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .meta a:hover { text-decoration: underline; }
+
+    h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); letter-spacing: -.03em; line-height: 1.24; margin: 54px 0 18px; text-wrap: balance; }
+    h3 { font-size: 1.16rem; letter-spacing: -.02em; margin: 30px 0 8px; }
+    p { color: var(--text); margin: 0 0 18px; text-wrap: pretty; }
+    p a, li a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    sup a { color: var(--accent); text-decoration: none; font-weight: 650; font-size: .78em; padding-inline: 1px; }
+    sup a:hover { text-decoration: underline; }
+    blockquote { margin: 26px 0; padding: 14px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--control) var(--control) 0; }
+    blockquote p { margin: 0; font-weight: 560; color: var(--ink); }
+
+    /* Comparison Infographic Sheet */
+    .sheet { margin: 40px auto; background: var(--card); border: var(--hair); border-radius: 14px; padding: clamp(20px, 3.5vw, 34px); box-shadow: 0 10px 30px rgba(0,0,0,.04); }
+    .sheet-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: var(--hair); }
+    .sheet-head h3 { margin: 0; font-size: 1.22rem; }
+    .sheet-head span { font-size: .85rem; color: var(--muted); font-family: var(--mono); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .col { border: var(--hair); border-radius: 10px; padding: 18px 20px; background: var(--page); }
+    .col.agent { border-color: var(--accent); background: var(--surface); }
+    .col-tag { display: inline-block; font: 700 .76rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 5px 8px; border-radius: 5px; margin-bottom: 12px; background: var(--line); color: var(--ink); }
+    .col.agent .col-tag { background: var(--accent); color: var(--page); }
+    .col ul { margin: 0; padding-left: 18px; color: var(--text); font-size: .95rem; line-height: 1.6; }
+    .col li + li { margin-top: 9px; }
+    .col b { color: var(--ink); }
+
+    .rules-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .rule-card { border: var(--hair); border-radius: 10px; padding: 14px 16px; background: var(--page); }
+    .rule-num { font: 700 .78rem/1 var(--mono); color: var(--accent); display: block; margin-bottom: 6px; }
+    .rule-card b { display: block; font-size: .98rem; line-height: 1.3; margin-bottom: 6px; }
+    .rule-card span { display: block; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+
+    /* Flow SVG Box */
+    .diagram { margin: 32px 0; padding: 20px; border: var(--hair); border-radius: 12px; background: var(--card); overflow-x: auto; }
+    .diagram svg { display: block; width: 100%; height: auto; min-width: 560px; }
+    .diagram figcaption { margin-top: 10px; font-size: .85rem; color: var(--muted); text-align: center; }
+
+    /* CTA Box */
+    .try-box { margin: 48px 0 24px; padding: clamp(22px, 4vw, 34px); border: 1.5px solid var(--accent); border-radius: 14px; background: var(--surface); }
+    .try-box h2 { margin-top: 0; font-size: 1.55rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--control); font-weight: 650; font-size: .95rem; text-decoration: none; border: 1.5px solid var(--ink); background: var(--ink); color: var(--page); }
+    .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--page); }
+    .btn.ghost { background: transparent; color: var(--ink); }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+    .snippet { background: var(--page); border: var(--hair); padding: 8px 14px; border-radius: var(--control); margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .snippet code { font: .86rem/1.5 var(--mono); overflow-wrap: anywhere; }
+    .snippet button { cursor: pointer; background: none; border: var(--hair); border-radius: 6px; padding: 5px 12px; font: 600 .84rem/1.2 inherit; color: var(--ink); flex: none; }
+    .snippet button:hover { border-color: var(--accent); color: var(--accent); }
+
+    .sources { font-size: .9rem; line-height: 1.6; color: var(--muted); padding-left: 22px; }
+    .sources li { margin-bottom: 8px; }
+    .sources b { color: var(--text); font-weight: 600; }
+
+    @media (max-width: 820px) {
+      .compare { grid-template-columns: 1fr; }
+      .rules-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="../../en/"><img src="../../favicon.svg" width="32" height="32" alt="">Fishball</a>
+  <nav aria-label="Essay navigation" style="display:flex;gap:20px;flex-wrap:wrap">
+    <a href="../../en/">Product Tour</a>
+    <a href="../../en/#install">Download</a>
+    <a href="#sources">Sources (25)</a>
+  </nav>
+  <div class="options">
+    <a class="lang" lang="zh-CN" hreflang="zh" href="../zh/">中文</a>
+    <button id="theme" aria-label="Toggle color theme" title="Toggle color theme">
+      <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/></svg>
+      <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <article>
+    <div class="prose hero">
+      <p class="eyebrow">Agent Organization Design</p>
+      <h1>Stop building companies for your AI</h1>
+      <p class="subtitle">Design the organization around the agents — where your energy actually goes when running many AI sessions, and how six rules save it.</p>
+      <div class="meta">
+        <span>December 2026</span>
+        <span>·</span>
+        <a href="#summary-sheet">TL;DR Comparison</a>
+        <span>·</span>
+        <a href="#fishball">Open-Source Implementation (Fishball 1.5)</a>
+        <span>·</span>
+        <a href="#sources">25 Cited Papers &amp; Docs</a>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>Monday morning, you open your laptop, and five AIs are waiting for you. One is asking whether the button goes on the left or the right. One says it’s done, please take a look. And one is just sitting there, and you can’t remember what you asked it to do last Friday.</p>
+      <p>Every one of them works fast. And yet by noon, you’re more tired than on a normal day. They did the work, so why are you the one who’s worn out?</p>
+      <p>That’s the one thing this essay is about: when you work with a lot of agents, where does your energy go, and what kind of organization would save it.</p>
+
+      <h2>Six costs of one small job</h2>
+      <p>Let’s count it with one small job. You’re building an app, and it has a form in it. Someone gets halfway through, closes it by accident, opens it again, and everything they typed is gone. You want an AI to fix that. We’ll stay with this job all the way to the end.</p>
+      <p><b>1. Explaining.</b> You have to tell it which form, what went wrong, and what counts as fixed. All of that is in your head, and it knows none of it.</p>
+      <p><b>2. Watching.</b> It starts working, and every few minutes you go and look: is it done, is it stuck.</p>
+      <p><b>3. Switching.</b> You’re looking at this job, and another one comes back with a question. Psychology experiments on <em>attention residue</em> found that if you move on before the last thing is finished, part of your mind stays behind, and you do worse on the next one<sup><a href="#ref-1">[1]</a></sup>. With five agents open, you have five unfinished things.</p>
+      <p><b>4. Deciding.</b> Keep the draft for a day, or until the form is opened again? If the network drops halfway, should that be saved too? Every question is small, but every one of them is waiting for you.</p>
+      <p><b>5. Checking.</b> It says it’s fixed. So you open the form yourself, type a few words, close it, open it again, and see whether they’re still there.</p>
+      <p><b>6. Remembering.</b> Which session is doing this, where you left off, which decision you actually made yourself. Nobody else keeps track of that for you.</p>
+
+      <p>How heavy is this bill? Researchers went to two companies and watched eleven developers work, about an hour and a half each<sup><a href="#ref-2">[2]</a></sup>. Writing prompts took a little over a tenth of their time. Checking the AI’s answers took more than a fifth. That’s a small group, and it can’t speak for everyone. But look: <b>checking took about twice as long as asking.</b></p>
+      <p>Another two people ran up to nineteen agents for four weeks<sup><a href="#ref-3">[3]</a></sup>. What ran out in the end was human attention, and the time to make decisions. They also found that most of the things waiting for a person could be settled at a glance. So the hard part often isn’t the decision — it’s getting around to it.</p>
+      <p>However fast the agents are, every one of these costs still lands on you. One agent means six costs, and five agents means thirty.</p>
+
+      <h2>Three ways people do it today</h2>
+      <p>People ran into this a long time ago. When one person can’t manage it all, you add a team lead. But does the team lead make it easier for you? If they pass everything on to you as it is, you’ve just got one more person to listen to.</p>
+      <blockquote><p>An extra layer only saves your attention if it takes in more than it gives out.<sup><a href="#ref-4">[4]</a></sup></p></blockquote>
+      <p>With Herbert Simon’s principle in mind, let’s look at how people organize agents today. There are roughly three ways:</p>
+      <p><b>By job title.</b> Grok Bot<sup><a href="#ref-5">[5]</a></sup>, the team presets in OpenClaw<sup><a href="#ref-6">[6]</a></sup>, and Orca<sup><a href="#ref-7">[7]</a></sup> work this way. One agent coordinates, one does research, one reviews. The roles are set in advance, so you have less to explain.</p>
+      <p><b>Around one long-lived bot.</b> Dots<sup><a href="#ref-8">[8]</a></sup> and Hermes<sup><a href="#ref-9">[9]</a></sup> are like this. You tell it the goal, and it watches over things for you and hands the work out. What it mostly saves you is watching.</p>
+      <p><b>By topic.</b> Claude Duet<sup><a href="#ref-10">[10]</a></sup> gives each topic its own channel. When you’re talking about home renovation, you don’t see anything about work. What it mostly saves you is switching.</p>
+      <p>All three help, and they have one thing in common: what sits in the middle is a long-lived bot, or one long conversation. Over time, more and more has to go through it, and it has to remember more and more. A lot of people also fan out sub-agents at once — the work gets split up, but if the managing isn’t passed down along with it, every extra agent still takes another share of your energy.</p>
+      <p>Keeping roles and conversations around for a long time looks a lot like a human company. People remember for a long time, and replacing someone is expensive, so fixed jobs and fixed people make sense. <b>But are agents like people?</b></p>
+
+      <h2>Four ways agents differ from people</h2>
+      <p><b>1. Passing things on.</b> You tell a colleague about the form, they tell someone else, and a few details get lost. An agent can copy a piece of text to another one exactly, without losing a word.</p>
+      <p><b>2. What happens as things pile up.</b> The longer people work at something, the more experience they have. Agents are the other way around: the more you cram in, the easier it is for them to slip up. In Chroma’s tests across eighteen models, the longer the text, the worse they did at finding even a single sentence — and one similar-looking distractor sentence was enough to bring the score down<sup><a href="#ref-11">[11]</a></sup>. If the agent fixing the form is still carrying hundreds of messages from last week’s homepage work, it’s more likely to get it wrong.</p>
+      <p><b>3. Replacing someone.</b> For a new colleague you screen, you interview, and just filling the job often takes more than a month<sup><a href="#ref-12">[12]</a></sup>. Replacing an agent takes seconds — you just open a new session. Human teams have to work at keeping people; agent teams don’t.</p>
+      <p><b>4. Checking.</b> When you ask a colleague to check your work, you wait until they’re free. Another agent can start checking within seconds. And switching sessions matters: when code was wrong and the <em>same</em> session went on to write the tests, it caught only <b>14%</b> of the mistakes; a <em>new</em> session that saw only the task description and not the code caught <b>25%</b><sup><a href="#ref-13">[13]</a></sup>. Those were small programming exercises, and 25% isn’t high either. But the direction is clear: <b>don’t let the one who did the work be the one who proves it’s right.</b></p>
+    </div>
+
+    <!-- High-density comparison sheet (一图流) -->
+    <section class="wrap" id="summary-sheet" aria-label="Human Company vs Agent Organization">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3>Why Agent Organizations Shouldn’t Look Like Human Companies</h3>
+          <span>4 Physical Differences → 6 Rules</span>
+        </div>
+        <div class="compare">
+          <div class="col">
+            <span class="col-tag">Human Company Assumptions</span>
+            <ul>
+              <li><b>Lossy handoffs:</b> verbal context degrades across layers, so you keep the same people in the room.</li>
+              <li><b>Tenure = experience:</b> people get sharper at a domain over months and years.</li>
+              <li><b>Slow to hire (&gt;30 days):</b> fixed job titles (“PM”, “Dev”, “QA”) amortize recruiting cost.</li>
+              <li><b>Review queues:</b> independent peer review waits on another human’s calendar.</li>
+            </ul>
+          </div>
+          <div class="col agent">
+            <span class="col-tag">Agent Physics</span>
+            <ul>
+              <li><b>Lossless copying:</b> written specs pass down word-for-word without telephone-game decay.</li>
+              <li><b>Tenure = context rot:</b> leftover history from last week’s task actively degrades accuracy<sup><a href="#ref-11">[11]</a></sup>.</li>
+              <li><b>1-second replacement:</b> teams should form for one task and dissolve when accepted<sup><a href="#ref-14">[14]</a></sup>.</li>
+              <li><b>Instant blind check:</b> a fresh session with only the spec catches nearly 2× more bugs (25% vs 14%)<sup><a href="#ref-13">[13]</a></sup>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <span class="rule-num">RULE 01 · SAVES REMEMBERING</span>
+            <b>One job, one team</b>
+            <span>Spawn fresh sessions per task with only what they need. When accepted, the team dissolves; the result stays.</span>
+          </div>
+          <div class="rule-card">
+            <span class="rule-num">RULE 02 · SAVES EXPLAINING</span>
+            <b>Explain once, write three things</b>
+            <span>Record Goal, Acceptance Standard, and Background once (or talk it out first<sup><a href="#ref-15">[15]</a></sup>). Every downstream session reads it verbatim.</span>
+          </div>
+          <div class="rule-card">
+            <span class="rule-num">RULE 03 · SAVES SWITCHING</span>
+            <b>Split big things, one level each</b>
+            <span>Keep plans/conclusions above and drop raw execution logs below<sup><a href="#ref-16">[16]</a></sup>. Stop splitting once a unit is independently checkable<sup><a href="#ref-17">[17]</a></sup>.</span>
+          </div>
+          <div class="rule-card">
+            <span class="rule-num">RULE 04 · SAVES DECIDING</span>
+            <b>Already decided, answered above</b>
+            <span>The project layer answers routine questions strictly from decisions you already made<sup><a href="#ref-18">[18]</a></sup>. Only novel choices reach you.</span>
+          </div>
+          <div class="rule-card">
+            <span class="rule-num">RULE 05 · SAVES CHECKING</span>
+            <b>Standard first, checked by another</b>
+            <span>Write the standard before coding. One session builds; a fresh uninvolved session verifies; failures loop back to the builder.</span>
+          </div>
+          <div class="rule-card">
+            <span class="rule-num">RULE 06 · SAVES WATCHING</span>
+            <b>Not your turn, no call</b>
+            <span>Status lights don’t restore control<sup><a href="#ref-19">[19]</a></sup>. Surface one card only when needed: what to decide, tradeoffs, and how to check.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="prose">
+      <h2>Six rules, and their limits</h2>
+      <p>Let’s look closer at the conditions where these rules work — and where they don’t.</p>
+      <p><b>Rule 1 (One job, one team)</b> and <b>Rule 2 (Explain once, write three things: goal, standard, background)</b> eliminate session-hunting and repeated prompting. What if you haven’t worked the spec out yourself yet? Don’t hand it over yet — talk it through first. Let the project session ask you one question after another until you both mean the same thing<sup><a href="#ref-15">[15]</a></sup>, and then write the task card down.</p>
+      <p><b>Rule 3 (Split big things, give each layer one level)</b> isolates your attention. In one hierarchical-memory study where the upper layer kept only plans and conclusions while raw details stayed below and were dropped when done, general assistant scores rose from ~57 to ~67<sup><a href="#ref-16">[16]</a></sup>. With a smaller model on a different task set, however, it got worse — so it works under certain conditions, not as a cure for everything. And how far should you split? Only until you have one small thing that can be checked on its own. When tightly sequential planning tasks were split across several agents, scores dropped by 40–70%<sup><a href="#ref-17">[17]</a></sup>. So the worker that actually fixes the form is a single session, from start to finish.</p>
+      <p><b>Rule 4 (Already decided, answered above)</b> is where Herbert Simon’s filter actually happens: take in more, give out less. In customer-service experiments, simply having the agent look up what the user had already answered before asking cut user attention cost by another 13%<sup><a href="#ref-18">[18]</a></sup>.</p>
+      <p><b>Rule 5 (Set the standard first, keep doing and checking apart)</b> writes acceptance criteria before any code runs — for example: <em>reopen the form and typed text is still there; pressing Escape while picking characters in a Chinese IME must not close the form</em>. One session implements the fix; a fresh session that wasn’t involved tests it against the standard. If it fails, it goes back to the builder session (which knows best what it changed), and once fixed, a <em>new</em> tester checks again.</p>
+      <p><b>Rule 6 (If it isn’t your turn, you don’t get called)</b> addresses why dashboards alone disappoint. In a study of sixteen developers running parallel agents with a status panel showing which agents were done or stuck, tracking effort fell from 4.6 to 2.8 out of 7 — yet developers didn’t feel any more in control<sup><a href="#ref-19">[19]</a></sup>. Being able to see isn’t the same as knowing what to do. A card has to state the whole thing at once: what you need to decide, what each choice leads to, and how to check.</p>
+      <p>Put all six together, and what’s left for you? <b>Setting the direction, setting the standard, and looking at the result.</b> And because managers and workers don’t need the same model, pairing a strong frontier model to direct with cheaper models to execute cut cost by more than half in recent benchmarks with very close scores — though the authors rightly note it can’t be called equally good in every case yet<sup><a href="#ref-20">[20]</a></sup>.</p>
+
+      <h2 id="fishball">Fishball, built on the six rules</h2>
+      <p>I built an open-source tool around these six rules called <b>Fishball</b>. Here is how that same form-draft fix runs through it:</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 760 270" role="img" aria-label="Fishball 4-level hierarchy and fresh-session procedure loop">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.4" opacity=".85">
+            <rect x="16" y="20" width="155" height="44" rx="8"/>
+            <rect x="16" y="82" width="155" height="44" rx="8"/>
+            <rect x="16" y="144" width="155" height="44" rx="8"/>
+            <rect x="16" y="206" width="155" height="44" rx="8" stroke-width="2"/>
+            <line x1="93" y1="64" x2="93" y2="80" marker-end="url(#arrow)"/>
+            <line x1="93" y1="126" x2="93" y2="142" marker-end="url(#arrow)"/>
+            <line x1="93" y1="188" x2="93" y2="204" marker-end="url(#arrow)"/>
+
+            <rect x="225" y="108" width="165" height="64" rx="8" stroke-width="2"/>
+            <line x1="171" y1="228" x2="223" y2="150" marker-end="url(#arrow)"/>
+
+            <rect x="435" y="54" width="150" height="56" rx="8"/>
+            <rect x="435" y="166" width="150" height="56" rx="8"/>
+            <line x1="390" y1="126" x2="433" y2="86" marker-end="url(#arrow)"/>
+            <line x1="510" y1="110" x2="510" y2="164" marker-end="url(#arrow)"/>
+            <path d="M 435 194 C 400 194, 400 82, 433 82" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+            <rect x="622" y="108" width="122" height="64" rx="8" stroke-width="2"/>
+            <line x1="585" y1="194" x2="620" y2="152" marker-end="url(#arrow)"/>
+          </g>
+          <g fill="currentColor" font-family="Inter, system-ui, sans-serif" font-size="12">
+            <text x="28" y="39" font-weight="700">1. Everything</text>
+            <text x="28" y="55" opacity=".68" font-size="10.5">Closest to you · odds &amp; ends</text>
+            <text x="28" y="101" font-weight="700">2. Fishball Project</text>
+            <text x="28" y="117" opacity=".68" font-size="10.5">Answers prior decisions</text>
+            <text x="28" y="163" font-weight="700">3. Development</text>
+            <text x="28" y="179" opacity=".68" font-size="10.5">Shared procedures live here</text>
+            <text x="28" y="225" font-weight="700">4. Release 1.5</text>
+            <text x="28" y="241" opacity=".68" font-size="10.5">Milestone scope</text>
+
+            <text x="237" y="132" font-weight="700">Task Session in Charge</text>
+            <text x="237" y="148" opacity=".72" font-size="10.5">Goal · Standard · Background</text>
+            <text x="237" y="162" opacity=".72" font-size="10.5">Dissolves workers on Accept</text>
+
+            <text x="447" y="77" font-weight="700">Dev Worker Session</text>
+            <text x="447" y="94" opacity=".72" font-size="10.5">Fixes form start-to-finish</text>
+            <text x="447" y="189" font-weight="700">Fresh Test Session</text>
+            <text x="447" y="206" opacity=".72" font-size="10.5">Sees standard, not dev chat</text>
+            <text x="396" y="143" opacity=".7" font-size="10">Fail → retry</text>
+
+            <text x="634" y="132" font-weight="700">1 Card for You</text>
+            <text x="634" y="148" opacity=".72" font-size="10.5">How to check +</text>
+            <text x="634" y="162" opacity=".72" font-size="10.5">Accept button</text>
+          </g>
+        </svg>
+        <figcaption>Projects go at most four levels deep. Procedures separate building from fresh-session testing before a card ever calls on you.</figcaption>
+      </figure>
+
+      <p><b>One job, one team:</b> Every task has its own session in charge, with working sessions underneath it. When you press Accept, the task is done and its working sessions are cleared away together.</p>
+      <p><b>Explain in full:</b> Say one sentence in the project, and it writes the task card for you — Goal, Acceptance Criteria, and Background, with your own words attached. If the idea is still vague, talk it over in the project first and create the task once it’s clear.</p>
+      <p><b>One level each:</b> At the top is <em>Everything</em>; below it is the project (up to four levels deep, e.g. <em>Fishball → Development → 1.5 Release → Fix form</em>). Every layer has its own session and looks after only its own level.</p>
+      <p><b>Answered above:</b> When a task session isn’t sure about something, it asks its project first. The project answers strictly from what you’ve already decided — what other projects have said is only for reference and never counts as your decision. Only undecided questions become a card in front of you.</p>
+      <p><b>Procedures (doing vs. checking):</b> Write a procedure once — say, develop first, then test — and sub-projects inherit it. When a test fails, it loops back to the same development session; after the fix, a brand-new session runs the next test. Two caveats worth being upfront about: someone has to write the procedure first (it doesn’t appear by itself), and while fresh-session testing is the default, the session in charge makes the call in the end so it isn’t forced rigidly every time.</p>
+      <p><b>One place when it’s your turn:</b> Back to Monday morning. It’s the same few jobs. But what’s waiting for you isn’t five half-forgotten conversations — it’s one card that says clearly what to check and an Accept button. How much energy it really saves you, I haven’t measured, so I won’t claim a number. None of these ideas started with me; I just strung them together into something open source that works.</p>
+      <p>On your own bill, which of the six costs is the heaviest?</p>
+
+      <div class="try-box">
+        <h2>Give Fishball 1.5 a try</h2>
+        <p>Local-first, MIT-licensed, and works with any model provider (plus a read-only viewer for your local Claude Code, Codex, DSH, and Antigravity sessions). Companion apps for Android and iPhone with QR pairing are in development.</p>
+        <div class="btns">
+          <a class="btn" href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-mac-arm64.dmg">Download for macOS (.dmg)</a>
+          <a class="btn ghost" href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-amd64.deb">Linux (.deb)</a>
+          <a class="btn ghost" href="https://github.com/Areel-Fishball/fishball-desktop/releases/download/v1.5.0/Fishball-Desktop-1.5.0-test-setup.exe">Windows (.exe test)</a>
+          <a class="btn ghost" href="../../en/">Interactive Tour</a>
+          <a class="btn ghost" href="https://github.com/Areel-Fishball/fishball-desktop">GitHub</a>
+        </div>
+        <div class="snippet">
+          <code id="brew-cmd">brew tap areel-fishball/tap &amp;&amp; brew trust --cask areel-fishball/tap/fishball &amp;&amp; brew install --cask areel-fishball/tap/fishball</code>
+          <button type="button" data-copy="brew-cmd">Copy</button>
+        </div>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ol class="sources">
+        <li id="ref-1"><b>Why is it so hard to do my work? The challenge of attention residue when switching between work tasks.</b> Sophie Leroy, <em>Organizational Behavior and Human Decision Processes</em>, 2009.</li>
+        <li id="ref-2"><b>Developers as Managers of AI Agents.</b> <a href="https://arxiv.org/abs/2610.33588">arXiv:2610.33588</a>.</li>
+        <li id="ref-3"><b>Getting a Grip.</b> <a href="https://arxiv.org/abs/2611.00689">arXiv:2611.00689</a>.</li>
+        <li id="ref-4"><b>Designing Organizations for an Information-Rich World.</b> Herbert A. Simon, 1971.</li>
+        <li id="ref-5"><b>Introducing Grok Bot.</b> xAI, 2026.</li>
+        <li id="ref-6"><b>Multi-agent routing.</b> OpenClaw documentation.</li>
+        <li id="ref-7"><b>Orca Bots.</b> orca.dev, 2026.</li>
+        <li id="ref-8"><b>Introducing dots.</b> OpenAI, 2026.</li>
+        <li id="ref-9"><b>Subagent Delegation.</b> Hermes Agent documentation.</li>
+        <li id="ref-10"><b>Get started with Claude Duet.</b> Anthropic.</li>
+        <li id="ref-11"><b>Context Rot: How Increasing Input Tokens Impacts LLM Performance.</b> <a href="https://research.trychroma.com/context-rot">Chroma Research</a>, 2025.</li>
+        <li id="ref-12"><b>2026 Recruiting Executives Benchmarking.</b> SHRM.</li>
+        <li id="ref-13"><b>On the risk of coding before testing.</b> <a href="https://arxiv.org/abs/2607.05139">arXiv:2607.05139</a>.</li>
+        <li id="ref-14"><b>Fluid Structure, Rigid Record.</b> <a href="https://arxiv.org/abs/2608.08516">arXiv:2608.08516</a>.</li>
+        <li id="ref-15"><b>My ‘Grill Me’ Skill Went Viral.</b> Matt Pocock, 2026.</li>
+        <li id="ref-16"><b>HyMem.</b> <a href="https://arxiv.org/abs/2608.15703">arXiv:2608.15703</a>.</li>
+        <li id="ref-17"><b>Towards a Science of Scaling Agent Systems.</b> <a href="https://arxiv.org/abs/2512.08296">arXiv:2512.08296</a>.</li>
+        <li id="ref-18"><b>Ask Less, Ask Better.</b> <a href="https://arxiv.org/abs/2610.24411">arXiv:2610.24411</a>.</li>
+        <li id="ref-19"><b>ParallelPilot.</b> <a href="https://arxiv.org/abs/2609.33113">arXiv:2609.33113</a>.</li>
+        <li id="ref-20"><b>MiniMax Code.</b> <a href="https://arxiv.org/abs/2612.13801">arXiv:2612.13801</a>.</li>
+      </ol>
+
+      <h3>Further reading and other views</h3>
+      <ol class="sources" start="21">
+        <li id="ref-21"><b>Hierarchies and the Organization of Knowledge in Production.</b> Luis Garicano, <em>Journal of Political Economy</em>, 2000.</li>
+        <li id="ref-22"><b>Organization Design: An Information Processing View.</b> Jay R. Galbraith, <em>Interfaces</em>, 1974.</li>
+        <li id="ref-23"><b>Specialize Roles, Mix Deployments.</b> <a href="https://arxiv.org/abs/2606.20629">arXiv:2606.20629</a>.</li>
+        <li id="ref-24"><b>Don’t Build Multi-Agents.</b> <a href="https://cognition.ai/blog/dont-build-multi-agents">Cognition</a>, 2025.</li>
+        <li id="ref-25"><b>Cross-Context Review.</b> <a href="https://arxiv.org/abs/2603.12123">arXiv:2603.12123</a>.</li>
+      </ol>
+    </div>
+  </article>
+</main>
+
+<footer class="wrap">
+  <span>Fishball · <a href="https://github.com/Areel-Fishball/dsh-fishball/blob/main/LICENSE">MIT License</a></span>
+  <a href="../../en/">Product Tour</a>
+  <a href="https://github.com/Areel-Fishball">GitHub</a>
+  <a href="#top">Back to top</a>
+</footer>
+
+<script>
+(() => {
+  const btn = document.getElementById("theme");
+  const lang = document.querySelector(".lang");
+  const q = new URLSearchParams(location.search);
+  function sync() {
+    lang.search = q.has("theme") ? "?" + new URLSearchParams({ theme: q.get("theme") }) : "";
+  }
+  btn.onclick = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    q.set("theme", next);
+    history.replaceState(null, "", "?" + q + location.hash);
+    sync();
+  };
+  sync();
+  document.querySelectorAll("[data-copy]").forEach(b => {
+    b.onclick = async () => {
+      const text = document.getElementById(b.dataset.copy).textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = b.textContent;
+        b.textContent = "Copied";
+        setTimeout(() => { b.textContent = old; }, 2000);
+      } catch {}
+    };
+  });
+})();
+</script>
+</body>
+</html>
