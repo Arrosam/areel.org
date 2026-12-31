@@ -425,7 +425,7 @@ code.inl{
 }
 .tag.hot{ background:var(--magenta); border-color:var(--magenta); color:#fff; }
 
-.unit-body{ display:grid; grid-template-columns:1fr; gap:clamp(1.75rem,4vw,3rem); padding-top:1.75rem; }
+.unit-body{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(1.75rem,4vw,3rem); padding-top:1.75rem; }
 @media (min-width:900px){ .unit-body{ grid-template-columns:1.05fr .95fr; } }
 
 .unit-body h3{
