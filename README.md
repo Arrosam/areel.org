@@ -13,10 +13,6 @@ and each page carries its own copy of the design tokens.
 | `index.html` | Root language stub — redirects to `zh/` or `en/` (preserving `#hash`) |
 | `en/` | The landing page, in English |
 | `zh/` | The landing page, in Chinese |
-| `fishball/` | Language stub — redirects to `fishball/en/` or `fishball/zh/` |
-| `fishball/en/` | FishBall's official site, in English |
-| `fishball/zh/` | FishBall's official site, in Chinese |
-| `fishball/latest.json` | Release manifest. **The app reads this on launch** |
 | `hydrogen/` | Language stub — redirects to `hydrogen/en/` or `hydrogen/zh/` |
 | `hydrogen/en/` | Hydrogen's official site, in English |
 | `hydrogen/zh/` | Hydrogen's official site, in Chinese |
@@ -34,43 +30,15 @@ and each page carries its own copy of the design tokens.
 |---|---|
 | Hero | AREEL wordmark, language switcher, GitHub link, site spec block |
 | Origin | Collapsed to a magenta hairline; expands to the name story + album embed |
-| `01 / Works` | Three units, each in its own card: **Hydrogen** (Micro Agents, request flow, two use cases), **FishBall** (source grading, turn pipeline, two use cases), and **DSH-Fishball** (architecture schematic, and a map of its three repositories: [`fishball-desktop`](https://github.com/Areel-Fishball/fishball-desktop), the desktop app; [`dsh-fishball`](https://github.com/Areel-Fishball/dsh-fishball), the DSH plugin, whose root is the one-click install entry (`dsh-fishball-bundle`), with `dsh-fishball/`, `dsh-fishball-instance/`, and `amenities/` alongside it; and [`dsh-agent-connector`](https://github.com/Areel-Fishball/dsh-agent-connector), the MCP connector. The npm packages keep their names and are published separately) |
+| `01 / Works` | Two units, each in its own card: **Hydrogen** (Micro Agents, request flow, two use cases), and **DSH-Fishball** (architecture schematic, and a map of its three repositories: [`fishball-desktop`](https://github.com/Areel-Fishball/fishball-desktop), the desktop app; [`dsh-fishball`](https://github.com/Areel-Fishball/dsh-fishball), the DSH plugin, whose root is the one-click install entry (`dsh-fishball-bundle`), with `dsh-fishball/`, `dsh-fishball-instance/`, and `amenities/` alongside it; and [`dsh-agent-connector`](https://github.com/Areel-Fishball/dsh-agent-connector), the MCP connector. The npm packages keep their names and are published separately) |
 | `02 / DSH Plugins` | Compact three-card shelf for focused DeepSeek Harness plugins (`dsh-smart-prompt`, `dsh-model-quick-selector`, `dsh-better-workspace-file-manager`) |
 | `03 / Pending` | Placeholder for what lands next |
 
-## FishBall releases
-
-[FishBall](https://github.com/Arrosam/fishball) is sideloaded, so this site is where it
-learns that a new build exists. On launch the app fetches `fishball/latest.json` and
-offers anything whose `versionCode` is higher than its own.
-
-```json
-{
-  "versionCode": 2,
-  "versionName": "0.2a",
-  "url": "https://github.com/Arrosam/fishball/releases/latest/download/fishball.apk",
-  "size": 1879602,
-  "notes": "shown verbatim in the modal, in Chinese"
-}
-```
-
-To publish an update:
-
-1. Attach the APK to a GitHub release on `Arrosam/fishball`, named **`fishball.apk`** —
-   the `releases/latest/download/` URL only stays stable if the asset name does.
-2. Bump `versionCode`, `versionName` and `size` here, and write `notes`.
-3. Push. GitHub Pages redeploys, and the next phone to open the app is offered it.
-
-`versionCode` is what decides, never `versionName`: comparing "0.1a" to "0.10a" as text is
-how an update stops arriving three releases later. The English page reads its version number
-from the same file, so it never has to be edited to match.
-
-Each unit with a site has a language stub — `fishball/`, `hydrogen/` — that picks between
+Each unit with a site has a language stub, such as `hydrogen/`, that picks between
 `en/` and `zh/` by browser language, with both offered on the stub itself.
 
 Design follows the *AREEL* album cover: flat concrete grey, one magenta sweep,
 CAD hairlines visible through clear-plastic panels, checkerboard, near-black band.
-FishBall's site shares that language, because the app is built to it.
 
 **Hydrogen's site is the exception.** It is built to Hydrogen's own design language — the
 dashboard's dark ink palette and cyan→teal brand pair, Inter, rounded cards on hairline borders,

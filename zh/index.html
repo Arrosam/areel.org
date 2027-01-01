@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AREEL — 开源作品集</title>
-<meta name="description" content="areel.org — W.L. (@Arrosam) 的开源作品集。包含 Hydrogen、鱼丸AI (FishBall)、DSH-Fishball 及 DeepSeek Harness 插件。">
+<meta name="description" content="areel.org — W.L. (@Arrosam) 的开源作品集。包含 Hydrogen、DSH-Fishball 及 DeepSeek Harness 插件。">
 <meta name="theme-color" content="#c9c9c5">
 
 <meta property="og:title" content="AREEL — 开源作品集">
-<meta property="og:description" content="W.L. (@Arrosam) 的开源作品集：Hydrogen、鱼丸AI、DSH-Fishball 与 DeepSeek Harness 实用插件。">
+<meta property="og:description" content="W.L. (@Arrosam) 的开源作品集：Hydrogen、DSH-Fishball 与 DeepSeek Harness 实用插件。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://areel.org/zh/">
 <meta property="og:locale" content="zh_CN">
@@ -962,117 +962,7 @@ body{ line-height:1.75; }
       </div>
     </article>
 
-    <!-- ── UNIT 02: FISHBALL (ANDROID) ── -->
-    <article class="unit shell rise" style="margin-top:clamp(1.75rem,4vw,3rem)">
-      <div class="unit-top">
-        <div>
-          <h2 class="unit-name">
-            <a href="../fishball/zh/" target="_blank" rel="noopener">
-              <svg class="unit-mark" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7.4 16.6V9.9l3.9-4.3h7.1v7.1l-4.3 3.9zM7.4 16.6 2.6 21.4h4.8z" fill="currentColor"/>
-                <rect class="eye" x="14.6" y="7.4" width="2" height="2"/>
-              </svg>FishBall<sup>鱼丸</sup><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
-            </a>
-          </h2>
-          <p class="unit-kicker">安卓上的联网问答助手。核心规矩是<span class="k">绝不硬猜</span>——每句结论都能追到已分级的发布机构，查不到就直说。</p>
-        </div>
-        <div class="tags">
-          <span class="tag hot">已上线</span>
-          <span class="tag">Kotlin</span>
-          <span class="tag">MIT</span>
-          <span class="tag">Android</span>
-        </div>
-      </div>
-
-      <div class="unit-body">
-        <div>
-          <h3>核心特性 — 经得起核对的出处</h3>
-          <p class="hit">每个答案都写明<br><em>话是从哪儿来的。</em></p>
-          <p><strong>答案还没动笔，每条查到的资料先按发布者分级</strong>——监管部门、正规机构、实名个人，还是匿名帖子。级别直接标在答案下面，也决定措辞语气：单靠论坛帖子撑着的说法，绝不会用引述卫生部门的口吻来说。</p>
-          <p>如果查不到高于最低一级的资料，它会直接告诉你没查到。<span class="k">没有出处的回答跟好回答长得一模一样，只是少了一条反正没人去核对的引用。</span></p>
-        </div>
-
-        <div>
-          <h3>一个问题的内部过程</h3>
-          <div class="think" id="think">
-            <svg class="think-edge" aria-hidden="true">
-              <path class="rule"></path>
-              <path class="lap"></path>
-            </svg>
-
-            <div class="think-head">
-              <span class="bubbling" aria-hidden="true">
-                <svg class="mark" viewBox="0 0 24 24">
-                  <path d="M7.4 16.6V9.9l3.9-4.3h7.1v7.1l-4.3 3.9zM7.4 16.6 2.6 21.4h4.8z" fill="#101010"/>
-                  <rect x="14.6" y="7.4" width="2" height="2" fill="#ec0a6e"/>
-                </svg>
-                <i></i><i></i><i></i>
-              </span>
-              <span class="think-label">查证中…</span>
-            </div>
-
-            <ul class="think-steps">
-              <li>已搜索 — 抓回 9 条结果</li>
-              <li>正在阅读国家药监局说明书</li>
-              <li>已为每条来源的发布机构分级</li>
-              <li>正在反方向搜索相反说法</li>
-              <li>逐字核对每条引文与原网页</li>
-            </ul>
-
-            <p class="think-out">会，最常见的副作用在胃肠道，<span class="cite">国家药监局的药品说明书</span>将恶心与胃烧灼感列在首位。</p>
-          </div>
-        </div>
-
-        <div class="usecases">
-          <div class="uc-head mono">实际机制</div>
-          <div class="uc-grid">
-
-            <article class="uc">
-              <span class="uc-idx mono">01</span>
-              <h4>引文是切出来的，不是生成的</h4>
-              <p class="uc-hit">模型指位置，校验器切原文。</p>
-              <p>展示来源原话时，模型从不自己敲字。它只标出位置，由代码<b>从抓回的网页原文里原样截取并逐字核对</b>，对不上直接打回重选。<span class="k">在代码里，编出来的引文没有任何一条路能走到屏幕上。</span></p>
-              <div class="uc-flow mono">
-                <span><b>select</b> · 模型标出原文区间</span>
-                <span><b>verify</b> · 从抓回的网页原样切片</span>
-                <span class="arw">逐字吻合 →</span>
-                <span class="hot">展示引文 → 结束</span>
-                <span class="arw">否则打回 ↓</span>
-                <span><b>retry</b> · 告知原因重新挑选 → 结束</span>
-              </div>
-              <p class="uc-note">模型老实引用时不产生额外开销——大多数时候正是如此。</p>
-            </article>
-
-            <article class="uc">
-              <span class="uc-idx mono">02</span>
-              <h4>先试图推翻自己</h4>
-              <p class="uc-hit">第二轮搜索专门找反方证据。</p>
-              <p>遇到要紧的问题，它会专门搜一轮<b>跟第一轮结论唱反调</b>的资料。两边对不上就如实并列呈现。<span class="k">照单全收第一页看到的说法，正是自信错答的起点。</span></p>
-              <div class="uc-flow mono">
-                <span><b>support</b> · 按原问题查证</span>
-                <span><b>disconfirm</b> · 搜索相反主张</span>
-                <span class="arw">两边一致 →</span>
-                <span class="hot">直接给出结论 → 结束</span>
-                <span class="arw">否则继续向下 ↓</span>
-                <span><b>show both</b> · 明确列出分歧 → 结束</span>
-              </div>
-              <p class="uc-note">多花一轮检索时间，这也是健康类问题需要二十到四十秒的原因。</p>
-            </article>
-
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <a class="btn solid" href="https://github.com/Arrosam/fishball" target="_blank" rel="noopener">
-          GitHub 源码
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg>
-        </a>
-        <a class="btn ghost" href="../fishball/zh/">官方网站与安装包</a>
-      </div>
-    </article>
-
-    <!-- ── UNIT 03: DSH-FISHBALL ── -->
+    <!-- ── UNIT 02: DSH-FISHBALL ── -->
     <article id="dsh-fishball" class="unit shell rise" style="margin-top:clamp(1.75rem,4vw,3rem)">
       <div class="unit-top">
         <div>
@@ -1290,7 +1180,6 @@ body{ line-height:1.75; }
       <nav class="band-links">
         <a href="https://github.com/Arrosam" target="_blank" rel="noopener">GitHub</a>
         <a href="../hydrogen/zh/">Hydrogen</a>
-        <a href="../fishball/zh/">鱼丸AI</a>
         <a href="#dsh-fishball">DSH-Fishball</a>
         <a href="#dsh-plugins">DSH 插件</a>
         <a href="https://open.spotify.com/album/21B5VAW5SV8fceF3fxjJSp" target="_blank" rel="noopener">原版专辑</a>
@@ -1365,73 +1254,6 @@ body{ line-height:1.75; }
     io.observe(el);
   });
 })();
-
-// FishBall's thinking widget.
-(function () {
-  var box = document.getElementById('think');
-  if (!box) return;
-  var svg = box.querySelector('.think-edge');
-  var rule = svg.querySelector('.rule');
-  var lap = svg.querySelector('.lap');
-  var steps = [].slice.call(box.querySelectorAll('.think-steps li'));
-  var out = box.querySelector('.think-out');
-  var CUT = 14;
-
-  function shape() {
-    var w = box.clientWidth, h = box.clientHeight;
-    if (!w || !h) return;
-    function ring(i) {
-      return 'M ' + (CUT + i) + ' ' + i + ' L ' + (w - i) + ' ' + i +
-             ' L ' + (w - i) + ' ' + (h - i) + ' L ' + i + ' ' + (h - i) +
-             ' L ' + i + ' ' + (CUT + i) + ' Z';
-    }
-    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    rule.setAttribute('d', ring(0.5));
-    lap.setAttribute('d', ring(1));
-    var len = lap.getTotalLength();
-    lap.style.setProperty('--lap-dash', '24 ' + Math.max(len - 24, 1));
-    lap.style.setProperty('--lap-len', len + 'px');
-  }
-
-  shape();
-  if ('ResizeObserver' in window) new ResizeObserver(shape).observe(box);
-  else addEventListener('resize', shape);
-
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var STEP_MS = 1700, HOLD_MS = 4200, i = 0, timer = null;
-
-  function reset() {
-    steps.forEach(function (s) { s.classList.remove('shown', 'live'); });
-    out.classList.remove('shown');
-    i = 0;
-    timer = setTimeout(tick, 700);
-  }
-
-  function tick() {
-    if (i > 0) steps[i - 1].classList.remove('live');
-    if (i < steps.length) {
-      steps[i].classList.add('shown', 'live');
-      i++;
-      timer = setTimeout(tick, STEP_MS);
-    } else {
-      out.classList.add('shown');
-      timer = setTimeout(reset, HOLD_MS);
-    }
-  }
-
-  reset();
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { if (!timer) reset(); }
-        else { clearTimeout(timer); timer = null; }
-      });
-    }, { threshold: 0.15 }).observe(box);
-  }
-})();
-
 // Parallax on the magenta swoop.
 (function () {
   var swoop = document.querySelector('.swoop');

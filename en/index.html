@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AREEL — open source works</title>
-<meta name="description" content="areel.org — open source works by W.L. (@Arrosam). Home of Hydrogen, FishBall, DSH-Fishball, and plugins for DeepSeek Harness.">
+<meta name="description" content="areel.org — open source works by W.L. (@Arrosam). Home of Hydrogen, DSH-Fishball, and plugins for DeepSeek Harness.">
 <meta name="theme-color" content="#c9c9c5">
 
 <meta property="og:title" content="AREEL — open source works">
-<meta property="og:description" content="Open source works by W.L. (@Arrosam). Hydrogen, FishBall, DSH-Fishball, and DeepSeek Harness plugins.">
+<meta property="og:description" content="Open source works by W.L. (@Arrosam). Hydrogen, DSH-Fishball, and DeepSeek Harness plugins.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://areel.org/en/">
 <meta property="og:locale" content="en_US">
@@ -993,117 +993,7 @@ section{ padding-block:clamp(3.5rem,9vh,7rem); }
       </div>
     </article>
 
-    <!-- ── UNIT 02: FISHBALL (ANDROID) ── -->
-    <article class="unit shell rise" style="margin-top:clamp(1.75rem,4vw,3rem)">
-      <div class="unit-top">
-        <div>
-          <h2 class="unit-name">
-            <a href="../fishball/en/" target="_blank" rel="noopener">
-              <svg class="unit-mark" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7.4 16.6V9.9l3.9-4.3h7.1v7.1l-4.3 3.9zM7.4 16.6 2.6 21.4h4.8z" fill="currentColor"/>
-                <rect class="eye" x="14.6" y="7.4" width="2" height="2"/>
-              </svg>FishBall<sup>鱼丸</sup><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M4 2h6v6"/></svg>
-            </a>
-          </h2>
-          <p class="unit-kicker">Search agent for Android. The trick is <span class="k">refusing to guess</span> — every claim traceable to a graded publisher, or no claim at all.</p>
-        </div>
-        <div class="tags">
-          <span class="tag hot">Live</span>
-          <span class="tag">Kotlin</span>
-          <span class="tag">MIT</span>
-          <span class="tag">Android</span>
-        </div>
-      </div>
-
-      <div class="unit-body">
-        <div>
-          <h3>The core — sourcing you can check</h3>
-          <p class="hit">Every answer names<br><em>where it came from.</em></p>
-          <p><strong>Each result is graded by who published it</strong> — a regulator, an edited institution, a named individual, or an anonymous post — before a word is written. The grade sits under the answer and changes its wording, so a claim resting on one forum thread never sounds like one resting on a health ministry.</p>
-          <p>When nothing above the bottom rung turns up, it says so rather than answering. <span class="k">An unsourced answer looks exactly like a good one minus a citation nobody notices is missing.</span></p>
-        </div>
-
-        <div>
-          <h3>Inside one question</h3>
-          <div class="think" id="think">
-            <svg class="think-edge" aria-hidden="true">
-              <path class="rule"></path>
-              <path class="lap"></path>
-            </svg>
-
-            <div class="think-head">
-              <span class="bubbling" aria-hidden="true">
-                <svg class="mark" viewBox="0 0 24 24">
-                  <path d="M7.4 16.6V9.9l3.9-4.3h7.1v7.1l-4.3 3.9zM7.4 16.6 2.6 21.4h4.8z" fill="#101010"/>
-                  <rect x="14.6" y="7.4" width="2" height="2" fill="#ec0a6e"/>
-                </svg>
-                <i></i><i></i><i></i>
-              </span>
-              <span class="think-label">Thinking…</span>
-            </div>
-
-            <ul class="think-steps">
-              <li>Searched — 9 results back</li>
-              <li>Read the drug regulator’s leaflet</li>
-              <li>Graded every publisher</li>
-              <li>Searching the other way now</li>
-              <li>Checking each quote against its page</li>
-            </ul>
-
-            <p class="think-out">Yes — the most common side effects are in the gut, and <span class="cite">the drug regulator’s own leaflet</span> lists nausea and heartburn first.</p>
-          </div>
-        </div>
-
-        <div class="usecases">
-          <div class="uc-head mono">In practice</div>
-          <div class="uc-grid">
-
-            <article class="uc">
-              <span class="uc-idx mono">01</span>
-              <h4>Quotes are cut, not written</h4>
-              <p class="uc-hit">The model points. The verifier cuts.</p>
-              <p>When a source's exact words appear, the model never types them. It selects a span, and that span is <b>sliced out of the retrieved page and checked character by character</b> before anyone sees it. <span class="k">No path through the code lets an invented quote reach the screen.</span></p>
-              <div class="uc-flow mono">
-                <span><b>select</b> · model names a span</span>
-                <span><b>verify</b> · sliced from the fetched page</span>
-                <span class="arw">matches →</span>
-                <span class="hot">quote shown → end</span>
-                <span class="arw">else rejected ↓</span>
-                <span><b>retry</b> · model told why → end</span>
-              </div>
-              <p class="uc-note">Costs nothing extra when the model quotes honestly, which is most of the time.</p>
-            </article>
-
-            <article class="uc">
-              <span class="uc-idx mono">02</span>
-              <h4>It argues with itself</h4>
-              <p class="uc-hit">A second search tries to prove the first wrong.</p>
-              <p>On anything that matters the app searches <b>against</b> what it just found. If the two sides disagree it shows both and says so. <span class="k">Silent agreement with the first page read is how a confident wrong answer gets made.</span></p>
-              <div class="uc-flow mono">
-                <span><b>support</b> · what the question asked</span>
-                <span><b>disconfirm</b> · the opposite claim</span>
-                <span class="arw">they agree →</span>
-                <span class="hot">answer plainly → end</span>
-                <span class="arw">else fall through ↓</span>
-                <span><b>show both</b> · name the disagreement → end</span>
-              </div>
-              <p class="uc-note">Costs one extra search round. It is why a health question takes twenty to forty seconds.</p>
-            </article>
-
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <a class="btn solid" href="https://github.com/Arrosam/fishball" target="_blank" rel="noopener">
-          Source on GitHub
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg>
-        </a>
-        <a class="btn ghost" href="../fishball/en/">Official site — and the installer</a>
-      </div>
-    </article>
-
-    <!-- ── UNIT 03: DSH-FISHBALL ── -->
+    <!-- ── UNIT 02: DSH-FISHBALL ── -->
     <article id="dsh-fishball" class="unit shell rise" style="margin-top:clamp(1.75rem,4vw,3rem)">
       <div class="unit-top">
         <div>
@@ -1321,7 +1211,6 @@ section{ padding-block:clamp(3.5rem,9vh,7rem); }
       <nav class="band-links">
         <a href="https://github.com/Arrosam" target="_blank" rel="noopener">GitHub</a>
         <a href="../hydrogen/en/">Hydrogen</a>
-        <a href="../fishball/en/">FishBall</a>
         <a href="#dsh-fishball">DSH-Fishball</a>
         <a href="#dsh-plugins">DSH Plugins</a>
         <a href="https://open.spotify.com/album/21B5VAW5SV8fceF3fxjJSp" target="_blank" rel="noopener">The record</a>
@@ -1395,73 +1284,6 @@ section{ padding-block:clamp(3.5rem,9vh,7rem); }
     io.observe(el);
   });
 })();
-
-// FishBall's thinking widget.
-(function () {
-  var box = document.getElementById('think');
-  if (!box) return;
-  var svg = box.querySelector('.think-edge');
-  var rule = svg.querySelector('.rule');
-  var lap = svg.querySelector('.lap');
-  var steps = [].slice.call(box.querySelectorAll('.think-steps li'));
-  var out = box.querySelector('.think-out');
-  var CUT = 14;
-
-  function shape() {
-    var w = box.clientWidth, h = box.clientHeight;
-    if (!w || !h) return;
-    function ring(i) {
-      return 'M ' + (CUT + i) + ' ' + i + ' L ' + (w - i) + ' ' + i +
-             ' L ' + (w - i) + ' ' + (h - i) + ' L ' + i + ' ' + (h - i) +
-             ' L ' + i + ' ' + (CUT + i) + ' Z';
-    }
-    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    rule.setAttribute('d', ring(0.5));
-    lap.setAttribute('d', ring(1));
-    var len = lap.getTotalLength();
-    lap.style.setProperty('--lap-dash', '24 ' + Math.max(len - 24, 1));
-    lap.style.setProperty('--lap-len', len + 'px');
-  }
-
-  shape();
-  if ('ResizeObserver' in window) new ResizeObserver(shape).observe(box);
-  else addEventListener('resize', shape);
-
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var STEP_MS = 1700, HOLD_MS = 4200, i = 0, timer = null;
-
-  function reset() {
-    steps.forEach(function (s) { s.classList.remove('shown', 'live'); });
-    out.classList.remove('shown');
-    i = 0;
-    timer = setTimeout(tick, 700);
-  }
-
-  function tick() {
-    if (i > 0) steps[i - 1].classList.remove('live');
-    if (i < steps.length) {
-      steps[i].classList.add('shown', 'live');
-      i++;
-      timer = setTimeout(tick, STEP_MS);
-    } else {
-      out.classList.add('shown');
-      timer = setTimeout(reset, HOLD_MS);
-    }
-  }
-
-  reset();
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { if (!timer) reset(); }
-        else { clearTimeout(timer); timer = null; }
-      });
-    }, { threshold: 0.15 }).observe(box);
-  }
-})();
-
 // Parallax on the magenta swoop.
 (function () {
   var swoop = document.querySelector('.swoop');
